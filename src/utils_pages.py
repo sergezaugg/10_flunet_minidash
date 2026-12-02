@@ -151,3 +151,36 @@ def prep_fo_map(df_metri):
     "COMBINED" : prepre_for_pages_10_13(df_dat03, xvar = "REL_BURDEN"),
     }
     return(out_li)
+
+
+
+
+@st.cache_data()
+def prep_for_metric_boxes(df_in, df_traces, sel_data_source, outcome):
+    # spec for COMBINED
+    if sel_data_source == "COMBINED":
+        df_metri = df_in[df_in["perc_change_is_max"] == True]
+        # get correct traces via the merge-mask trick
+        df_mask = df_metri[['COUNTRY','ORIGIN_SOURCE']]
+        df_trace = df_mask.merge(df_traces, on=['COUNTRY','ORIGIN_SOURCE'], how="left")
+    else :
+        df_metri = filter_a_data_source(df_in, sel_data_source) 
+        df_trace = filter_a_data_source(df_traces, sel_data_source) 
+    # quick fix - supress stats if N was too small
+    df_metri.loc[df_metri["N_VALID"] < 3, outcome] = pd.NA
+    # needed to sort an rm NAs 
+    df_metri = select_top_n_highest_slope(df_metri, n=99999, sorting_var = outcome) 
+    #
+    return df_metri, df_trace
+
+
+
+
+
+
+
+
+
+
+
+

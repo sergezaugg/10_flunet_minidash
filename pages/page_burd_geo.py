@@ -3,19 +3,16 @@
 # Description : 
 #--------------------
 
-
-
-
-
-
 from streamlit import session_state as ss
 import plotly.express as px
 import numpy as np 
 import pandas as pd
 import streamlit as st
 from src.utils_plots import make_bar_plot_pages_10_13, make_geo_map
-from src.utils_pages import prepre_for_pages_10_13, rm_if_stat_na_per_source, prep_fo_map
-
+from src.utils_pages import prep_fo_map
+from src.utils_pages import prep_for_metric_boxes
+from src.utils_plots import make_metric_items_slope,    make_mini_trace_slope
+from src.utils_plots import make_metric_items_baseline, make_mini_trace_baseline
 
 
 with st.sidebar:
@@ -68,7 +65,9 @@ n_countries_remain = df_lat.loc[df_lat["stale_data"] == "Fresh"  , ["COUNTRY", "
 n_countries_stale  = n_countries_all - n_countries_remain
 
 
-
+# prepare metric boxes 
+df_metri_ma, df_trace_ma = prep_for_metric_boxes(ss.df_metri_merged, ss.df_trace_ma, sel_source, outcome = 'PERC_CHANGE')
+df_metri_bl, df_trace_bl = prep_for_metric_boxes(ss.df_metri_merged, ss.df_trace_bl, sel_source, outcome = 'REL_BURDEN')
 
 #----------------------------------------------
 # render plots
@@ -117,6 +116,7 @@ with col1:
 
 
 with col2:
+
     with st.container(border=True, height = 300):
         # quick overview of stale and fresh data 
         with st.container(border= False, height = 250):
@@ -132,15 +132,36 @@ with col2:
                         st.text("Countries with all series stale")
                         st.markdown(f"<p style='color: #dd0000; font-size:1.80rem; font-weight:600;'>N = {int(n_countries_stale)}</p>",
                             unsafe_allow_html=True)
+
+
+
+
+
     
+    rowheight = 150
 
-# with st.container(border=True, height = 350):
-#     if df_dat_map_bl.shape[0] > 0:
-#         st.plotly_chart(fig_bar_bl, use_container_width=True, config={"displayModeBar": False})
+    with st.container(border=True, height = 300):
+        c1, c2  = st.columns([30, 90])
+        for i, row in df_metri_bl.iterrows():
+            with c1:
+                make_metric_items_baseline(row, height_row = rowheight)
+            with c2:
+                with st.container(border=True, height=rowheight):
+                    st.plotly_chart(
+                        make_mini_trace_baseline(row, rowheight, df_trace_bl, ss.trace_x_range_bl, ss.stats_x_range_bl),   
+                        use_container_width=True, config={"staticPlot": True})
 
-# with st.container(border=True, height = 350):
-#     if df_dat_map_ma.shape[0] > 0:
-#         st.plotly_chart(fig_bar_ma, use_container_width=True, config={"displayModeBar": False})
+    with st.container(border=True, height = 300):
+        c1, c2  = st.columns([30, 90])
+        for i, row in df_metri_ma.iterrows():
+            with c1:
+                make_metric_items_slope(row, height_row = rowheight)
+            with c2:
+                with st.container(border=True, height=rowheight):
+                    st.plotly_chart(
+                        make_mini_trace_slope(row, rowheight, df_trace_ma, ss.trace_x_range_ma, ss.stats_x_range_ma),
+                        use_container_width=True, config={"staticPlot": True})
+
 
 
 
