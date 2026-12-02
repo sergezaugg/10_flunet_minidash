@@ -144,7 +144,7 @@ with st.sidebar:
     
  
 # make navigation
-p01a = st.Page("pages/page_age1.py", title="Data Age")
+# p01a = st.Page("pages/page_age1.py", title="Data Age")
 p02 = st.Page("pages/page_slop_metric_c.py", title="Trend", default=True)
 p03 = st.Page("pages/page_burd_metric_c.py", title="Burden")
 # p04 = st.Page("pages/page_slop_geo.py", title="Trend")
@@ -154,7 +154,7 @@ p11 = st.Page("pages/page_disclaimer.py", title="Disclaimer", visibility="hidden
 p12 = st.Page("pages/page_refresh.py", title="Maintenance", visibility="hidden")
 
 pages = {
-    "Data Age":     [p01a],
+    # "Data Age":     [p01a],
     "Metrics Rank": [p02, p03],
     "Metrics Map":  [p05],
     "About":        [p10],
