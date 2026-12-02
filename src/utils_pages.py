@@ -131,3 +131,23 @@ def get_start_stop_of_region(regions, time):
     return(sta,end)
 
 
+
+
+
+
+@st.cache_data()
+def prep_fo_map(df_metri):
+    df_dat00 = df_metri[df_metri["ORIGIN_SOURCE"] == "SENTINEL"]
+    df_dat01 = df_metri[df_metri["ORIGIN_SOURCE"] == "NONSENTINEL"]
+    df_dat02 = df_metri[df_metri["ORIGIN_SOURCE"] == "NOTDEFINED"]
+    df_dat03 = df_metri[df_metri["rel_burden_is_max"] == True]
+    # filter only data with a actual stats value 
+    df_dat00, df_dat01, df_dat02, df_dat03, dat_info = rm_if_stat_na_per_source(df_dat00, df_dat01, df_dat02, df_dat03, "REL_BURDEN")
+    # perp more 
+    out_li = { 
+    "SENTINEL" : prepre_for_pages_10_13(df_dat00, xvar = "REL_BURDEN"),
+    "NONSENTINEL" : prepre_for_pages_10_13(df_dat01, xvar = "REL_BURDEN"),
+    "NOTDEFINED" : prepre_for_pages_10_13(df_dat02, xvar = "REL_BURDEN"),
+    "COMBINED" : prepre_for_pages_10_13(df_dat03, xvar = "REL_BURDEN"),
+    }
+    return(out_li)

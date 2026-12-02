@@ -144,10 +144,8 @@ with st.sidebar:
     
  
 # make navigation
-# p01a = st.Page("pages/page_age1.py", title="Data Age")
 p02 = st.Page("pages/page_slop_metric_c.py", title="Trend", default=True)
 p03 = st.Page("pages/page_burd_metric_c.py", title="Burden")
-# p04 = st.Page("pages/page_slop_geo.py", title="Trend")
 p05 = st.Page("pages/page_burd_geo.py", title="Burden")
 p10 = st.Page("pages/page_info.py", title="Info", visibility="hidden")
 p11 = st.Page("pages/page_disclaimer.py", title="Disclaimer", visibility="hidden")
@@ -170,8 +168,6 @@ with st.sidebar:
     st.divider()
 
 pg = st.navigation(pages, position="top")
-
-# trythis("oh nooooo, i am a bug !")
 
 pg.run()
 
