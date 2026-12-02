@@ -1,4 +1,4 @@
-# Global Influenza Explorer 
+# Global Influenza Monitor
 
 ### Features
 - Global influenza surveillance overview

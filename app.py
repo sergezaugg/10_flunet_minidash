@@ -17,14 +17,14 @@ prepare_flunet_data = st.cache_data(prepare_flunet_data)
 
 #------------------------------
 # prepare app 
-st.set_page_config(layout = "wide", initial_sidebar_state = "expanded", page_title="Global Influenza Explorer", page_icon='pics/z_logo_red.png')
+st.set_page_config(layout = "wide", initial_sidebar_state = "expanded", page_title="Global Influenza Monitor", page_icon='pics/z_logo_red.png')
 
 # load styles 
 css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
 # beta info top-left, v & (c) info bottom-left, logo
 st.html("""<div class="beta-info">BETA</div>""")
-st.html("""<div class="app-label">v0.12.1-β<br>© 2026 Serge Zaugg</div>""")
+st.html("""<div class="app-label">v1.0.0-β<br>© 2026 Serge Zaugg</div>""")
 st.logo(image='pics/z_logo_red.png', size="large", link="https://github.com/sergezaugg")
 pd.set_option('display.max_rows', 500)
 
@@ -36,13 +36,13 @@ if "df_data" not in ss:
 
     param_li = {
         # (1) advanced pre-processing (slope / percent change)
-        "time_range_trace_ma" : 20, # 15
+        "time_range_trace_ma" : 40, # 15
         "time_range_stats_ma" : 6, 
         "ma_bin_size" : 3, # 4
         "ma_degree" : 1,
         # (2) advanced pre-processing (burden / above Baseline)
         "time_range_basli_bl" : 52*4,
-        "time_range_trace_bl" : 20,
+        "time_range_trace_bl" : 40,
         "time_range_stats_bl" : 6,
         "quantile_val" : 0.50, # 0.65 # originally 0.65
         "mad_factor" : 0.5,
@@ -127,7 +127,7 @@ for key in list(st.session_state.keys()):
 #------------------------------
 # build app's visible  frontend
 with st.sidebar:
-    st.markdown(f"""## :primary[**Global Influenza Explorer**] """)
+    st.markdown(f"""## :primary[**Global Influenza Monitor**] """)
     st.markdown("""
     <div style="line-height: 1.3; margin-bottom: 0.9em;">
         <div>Data Hash: <code style="color:#ee2a2a">{}</code></div>
@@ -144,30 +144,21 @@ with st.sidebar:
     
  
 # make navigation
-p02 = st.Page("pages/page_slop_metric_c.py", title="Trend", default=True)
-# p03 = st.Page("pages/page_burd_metric_c.py", title="Burden")
-p05 = st.Page("pages/page_burd_geo.py", title="Burden")
-p10 = st.Page("pages/page_info.py", title="Info", visibility="hidden")
+p05 = st.Page("pages/page_burd_geo.py", title="Burden", visibility="visible")
+p10 = st.Page("pages/page_info.py", title="About", visibility="visible")
 p11 = st.Page("pages/page_disclaimer.py", title="Disclaimer", visibility="hidden")
 p12 = st.Page("pages/page_refresh.py", title="Maintenance", visibility="hidden")
 
-pages = {
-    # "Data Age":     [p01a],
-    "Metrics Rank": [p02],
-    "Metrics Map":  [p05],
-    "About":        [p10],
-    "Disclaimer":   [p11],
-    "More":         [p12],
-}
+pg = st.navigation([p05, p10, p11, p12,], position="top")
+
 
 with st.sidebar:
-    st.page_link(p10, label="About", icon=":material/menu_book:", use_container_width=True)
+    # st.page_link(p10, label="About", icon=":material/menu_book:", use_container_width=True)
     st.page_link(p11, label="Disclaimer", icon=":material/info:", use_container_width=True)
     st.page_link(p12, label="Maintenance", icon=":material/handyman:", use_container_width=True)
     # st.caption(" ") # small trick to have above text and link-regions aligned
     st.divider()
 
-pg = st.navigation(pages, position="top")
 
 pg.run()
 

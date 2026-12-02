@@ -16,8 +16,6 @@ from src.utils_plots import make_metric_items_baseline, make_mini_trace_baseline
 
 
 with st.sidebar:
-    st.markdown(f""":primary[Geo distribution burden]""")
-    # st.divider()
     source_options = ["COMBINED", "SENTINEL", "NONSENTINEL", "NOTDEFINED", ]
     sel_source = st.radio("Data Source", options=source_options, index=0, key="k_p13_01")
     all_recent_dates = pd.Series(ss.df_metri_merged["ISO_WEEKSTARTDATE"].unique()).sort_values()
