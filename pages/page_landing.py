@@ -20,9 +20,9 @@ with st.sidebar:
     sel_source = st.radio("Data Source", options=source_options, index=0, key="k_p13_01")
     all_recent_dates = pd.Series(ss.df_metri_merged["ISO_WEEKSTARTDATE"].unique()).sort_values()
     li_colormaps = ["Bluered", "Viridis", "Plasma", "Balance", "RdYlGn_r", "Reds"]
-    sel_colormap_age = st.selectbox("Colormap Age", options = li_colormaps, index=1, key="k_p13_03a", placeholder="select ...")
-    sel_colormap_bl = st.selectbox("Colormap Burden", options = li_colormaps, index=1, key="k_p13_03b", placeholder="select ...")
-    sel_colormap_ma = st.selectbox("Colormap Trend", options = li_colormaps, index=1, key="k_p13_03c", placeholder="select ...")
+    # sel_colormap_age = st.selectbox("Colormap Age", options = li_colormaps, index=1, key="k_p13_03a", placeholder="select ...")
+    # sel_colormap_bl = st.selectbox("Colormap Burden", options = li_colormaps, index=1, key="k_p13_03b", placeholder="select ...")
+    # sel_colormap_ma = st.selectbox("Colormap Trend", options = li_colormaps, index=1, key="k_p13_03c", placeholder="select ...")
 
 # prepare BURDEN
 df_metri_bl = ss.df_metri_merged
@@ -71,25 +71,25 @@ df_metri_bl, df_trace_bl = prep_for_metric_boxes(ss.df_metri_merged, ss.df_trace
 # render plots
 
 
-fig_geo_age = make_geo_map(df_dat_map_age, "days_since", sel_colormap_age, height = 260, range_color = [0, 20+ss.nw_global*7],
+fig_geo_age = make_geo_map(df_dat_map_age, "days_since", "RdYlGn_r", height = 260, range_color = [0, 20+ss.nw_global*7],
     proj = "mollweide",  legend_title = "Data age [Days]" )
 
 
 
-fig_geo_bl = make_geo_map(df_dat_map_bl, "REL_BURDEN", sel_colormap_bl, height = 260, range_color = [0.0, 2.0], 
+fig_geo_bl = make_geo_map(df_dat_map_bl, "REL_BURDEN", "Viridis", height = 260, range_color = [0.0, 2.0], 
     proj = "mollweide", legend_title = "Relative Burden") 
 
-if df_dat_map_bl.shape[0] > 0:
-    fig_bar_bl = make_bar_plot_pages_10_13(df_dat_map_bl, xvar = "REL_BURDEN", xlabel = "Relative Burden", height = 300, 
-    colormap = sel_colormap_bl, range_color = [0,5],)
+# if df_dat_map_bl.shape[0] > 0:
+#     fig_bar_bl = make_bar_plot_pages_10_13(df_dat_map_bl, xvar = "REL_BURDEN", xlabel = "Relative Burden", height = 300, 
+#     colormap = "Viridis", range_color = [0,5],)
 
 
-fig_geo_ma = make_geo_map(df_dat_map_ma, "PERC_CHANGE", sel_colormap_ma, height = 260, range_color = [-55,55], 
+fig_geo_ma = make_geo_map(df_dat_map_ma, "PERC_CHANGE", "Bluered", height = 260, range_color = [-55,55], 
     proj = "mollweide", legend_title = "Trend (Percent change)") 
 
-if df_dat_map_ma.shape[0] > 0:
-    fig_bar_ma = make_bar_plot_pages_10_13(df_dat_map_ma, xvar = "PERC_CHANGE", xlabel = "Trend (Percent change)", height = 300, 
-        colormap = sel_colormap_ma, range_color = [-55,55])
+# if df_dat_map_ma.shape[0] > 0:
+#     fig_bar_ma = make_bar_plot_pages_10_13(df_dat_map_ma, xvar = "PERC_CHANGE", xlabel = "Trend (Percent change)", height = 300, 
+#         colormap = "Bluered", range_color = [-55,55])
 
 
 
@@ -115,24 +115,17 @@ with col1:
 
 with col2:
 
+    # quick overview of stale and fresh data 
     with st.container(border=True, height = 300):
-        # quick overview of stale and fresh data 
-        with st.container(border= False, height = 250):
-            a1,a2 = st.columns([2,1], border= False)
-            with a1:    
-                with st.container(border= True, height = 250):
-                    x1, x2 = st.columns([1,1])
-                    with x1:
-                        st.text("Countries with at least one fresh series")
-                        st.markdown(f"<p style='color: #00dd00; font-size:1.80rem; font-weight:600;'>N = {int(n_countries_remain)}</p>",
-                            unsafe_allow_html=True)
-                    with x2:
-                        st.text("Countries with all series stale")
-                        st.markdown(f"<p style='color: #dd0000; font-size:1.80rem; font-weight:600;'>N = {int(n_countries_stale)}</p>",
-                            unsafe_allow_html=True)
-
-
-
+        x1, x2 = st.columns([1,1])
+        with x1:
+            st.text("Countries with at least one fresh series")
+            st.markdown(f"<p style='color: #00dd00; font-size:1.80rem; font-weight:600;'>N = {int(n_countries_remain)}</p>",
+                unsafe_allow_html=True)
+        with x2:
+            st.text("Countries with all series stale")
+            st.markdown(f"<p style='color: #dd0000; font-size:1.80rem; font-weight:600;'>N = {int(n_countries_stale)}</p>",
+                    unsafe_allow_html=True)
 
 
     

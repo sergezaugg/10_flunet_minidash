@@ -144,7 +144,7 @@ with st.sidebar:
     
  
 # make navigation
-p05 = st.Page("pages/page_burd_geo.py", title="Burden", visibility="visible")
+p05 = st.Page("pages/page_landing.py", title="Flu Monitor", visibility="visible", default = True)
 p10 = st.Page("pages/page_info.py", title="About", visibility="visible")
 p11 = st.Page("pages/page_disclaimer.py", title="Disclaimer", visibility="hidden")
 p12 = st.Page("pages/page_refresh.py", title="Maintenance", visibility="hidden")
