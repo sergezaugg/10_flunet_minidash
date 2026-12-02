@@ -141,30 +141,28 @@ def make_metric_items_baseline(row, height_row):
 
 @st.cache_data
 def make_mini_trace_baseline(row, height_row, df_for_trace, trace_x_range, stats_x_range):
-     with st.container(border= True, height = height_row):
-        df_subset = df_for_trace[df_for_trace["COUNTRY"] == row['COUNTRY']]
-        fig = px.line(
-            df_subset, 
-            x = 'ISO_WEEKSTARTDATE', 
-            y = 'INF_ALL', 
-            height = int(0.75*height_row), 
-            color_discrete_sequence=[cc["traces"]["basic"]],
-        )
-        dfb = df_subset[df_subset['ISO_WEEKSTARTDATE'] > stats_x_range[0]]
-        fig.add_scatter(x=dfb["ISO_WEEKSTARTDATE"],y=dfb["INF_ALL"],
-            mode="lines",
-            line=dict(color = cc["traces"]["hot"]), 
-            showlegend=False)
-        fig.update_layout(margin=dict(l=10, r=15, t=10, b=10), xaxis_title=None, yaxis_title=None)
-        fig.update_xaxes(showline = True, linewidth=0.8, mirror=True, range=trace_x_range)
-        fig.update_yaxes(showline = True, linewidth=0.8, mirror=True, rangemode="tozero",)
-        fig.add_hline(y=row['INF_ALL_BASELINE'], line_width=1, line_dash="dot", line_color="green")
-        fig.add_hrect(y0=0.0, y1=row['INF_ALL_BASELINE'], fillcolor="pink", opacity=0.10, line_width=0, layer="below")
-        fig.add_vline(x=stats_x_range[0], line_width=1, line_dash="dot", line_color="red")
+    df_subset = df_for_trace[df_for_trace["COUNTRY"] == row['COUNTRY']]
+    fig = px.line(
+        df_subset, 
+        x = 'ISO_WEEKSTARTDATE', 
+        y = 'INF_ALL', 
+        height = int(0.75*height_row), 
+        color_discrete_sequence=[cc["traces"]["basic"]],
+    )
+    dfb = df_subset[df_subset['ISO_WEEKSTARTDATE'] > stats_x_range[0]]
+    fig.add_scatter(x=dfb["ISO_WEEKSTARTDATE"],y=dfb["INF_ALL"],
+        mode="lines",
+        line=dict(color = cc["traces"]["hot"]), 
+        showlegend=False)
+    fig.update_layout(margin=dict(l=10, r=15, t=10, b=10), xaxis_title=None, yaxis_title=None)
+    fig.update_xaxes(showline = True, linewidth=0.8, mirror=True, range=trace_x_range)
+    fig.update_yaxes(showline = True, linewidth=0.8, mirror=True, rangemode="tozero",)
+    fig.add_hline(y=row['INF_ALL_BASELINE'], line_width=1, line_dash="dot", line_color="green")
+    fig.add_hrect(y0=0.0, y1=row['INF_ALL_BASELINE'], fillcolor="pink", opacity=0.10, line_width=0, layer="below")
+    fig.add_vline(x=stats_x_range[0], line_width=1, line_dash="dot", line_color="red")
+    return fig
 
-        st.plotly_chart(fig, use_container_width=True, config={"staticPlot": True})
 
-       
 @st.cache_data
 def display_df_page_08(df, nw_cutoff, height):
 
