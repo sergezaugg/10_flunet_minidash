@@ -8,7 +8,7 @@ import plotly.express as px
 import numpy as np 
 import pandas as pd
 import streamlit as st
-from src.utils_plots import make_bar_plot_pages_10_13, make_geo_map
+from src.utils_plots import make_geo_map
 from src.utils_pages import prep_fo_map
 from src.utils_pages import prep_for_metric_boxes
 from src.utils_plots import make_metric_items_slope,    make_mini_trace_slope
