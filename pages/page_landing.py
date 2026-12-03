@@ -14,7 +14,6 @@ from src.utils_pages import prep_for_metric_boxes
 from src.utils_plots import make_metric_items_slope,    make_mini_trace_slope
 from src.utils_plots import make_metric_items_baseline, make_mini_trace_baseline
 
-
 rowheight = 150 # metrics and mini-maps
 
 with st.sidebar:
@@ -33,7 +32,6 @@ out_li_bl = prep_fo_map(df_metri_bl)
 df_dat_map_bl = out_li_bl[sel_source]
 
 
-
 # prepare TREND
 df_metri_ma = ss.df_metri_merged
 # quick fix - supress stats if N was too small
@@ -42,15 +40,11 @@ out_li_ma = prep_fo_map(df_metri_ma)
 df_dat_map_ma = out_li_ma[sel_source]
 
 
-
-#----------------------------------------------
 # prepare AGE 
-
 dft = ss.df_latest_data
 # get series with most recent data (with min of days_since)
 df_dat_map_age = dft.loc[dft.dropna(subset=["days_since"]).groupby("COUNTRY")["days_since"].idxmin()]
 # make plot 
-
 # handle data age metrics 
 # load data to local page 
 df_lat = ss.df_latest_data.copy()
@@ -67,9 +61,6 @@ n_countries_stale  = n_countries_all - n_countries_remain
 # prepare metric boxes 
 df_metri_ma, df_trace_ma = prep_for_metric_boxes(ss.df_metri_merged, ss.df_trace_ma, sel_source, outcome = 'PERC_CHANGE')
 df_metri_bl, df_trace_bl = prep_for_metric_boxes(ss.df_metri_merged, ss.df_trace_bl, sel_source, outcome = 'REL_BURDEN')
-
-
-
 
 
 
@@ -91,19 +82,10 @@ cont20 = c20.container(border=True, height = 250, key = "cont20")
 cont21 = c21.container(border=True, height = 250, key = "cont21")
 
 
-st.markdown("""
-<style>
-
-</style>
-""", unsafe_allow_html=True)
-
-
-
 
 
 #----------------------------------------------
 # render plots
-
 
 fig_geo_age = make_geo_map(df_dat_map_age, "days_since", sel_colormap + "_r", height = 205, range_color = [0, 20+ss.nw_global*7],
     proj = None,  legend_title = "Data age [Days]" )
@@ -118,26 +100,20 @@ fig_geo_ma = make_geo_map(df_dat_map_ma, "PERC_CHANGE", sel_colormap, height = 2
 
 #----------------------------------------------
 # display in pre-organized containers
-
-
-        
+       
 with cont00:
     # st.caption("Overview of data age")
     st.plotly_chart(fig_geo_age, width='stretch', config={"scrollZoom": True, "displayModeBar": True,}, key = "k_geo_age01")
 
-
 with cont10:
     st.plotly_chart(fig_geo_bl, width='stretch', config={"scrollZoom": True, "displayModeBar": True,}, key = "k_geo_bl01")
-
 
 with cont11:
     st.plotly_chart(fig_geo_ma, width='stretch', config={"scrollZoom": True, "displayModeBar": True,}, key = "k_geo_ma01")
 
-
 with cont02:
     st.caption("")
     st.caption("coming soon", width = 200)
-
 
 # quick overview of stale and fresh data 
 with cont01:

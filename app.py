@@ -24,10 +24,8 @@ css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
 # beta info top-left, v & (c) info bottom-left, logo
 st.html("""<div class="beta-info">BETA</div>""")
-st.html("""<div class="app-label">v1.0.0-β<br>© 2026 Serge Zaugg</div>""")
+st.html("""<div class="app-label">v1.0.1-β<br>© 2026 Serge Zaugg</div>""")
 st.markdown("""<div class="app-title">Global Influenza Monitor</div>""", unsafe_allow_html=True)
-
-
 st.logo(image='pics/z_logo_violet.png', size="large", link="https://github.com/sergezaugg")
 pd.set_option('display.max_rows', 500)
 
@@ -145,7 +143,6 @@ with st.sidebar:
     st.caption(ss.dl_status)
     st.divider()
     
- 
 # make navigation
 p05 = st.Page("pages/page_landing.py", title="Flu Monitor", visibility="visible", default = True)
 p10 = st.Page("pages/page_info.py", title="About", visibility="visible")
@@ -153,10 +150,6 @@ p11 = st.Page("pages/page_disclaimer.py", title="Disclaimer", visibility="visibl
 p12 = st.Page("pages/page_refresh.py", title="Maintenance", visibility="visible")
 
 pg = st.navigation([p05, p10, p11, p12,], position="sidebar")
-
-
-
-
 
 pg.run()
 
