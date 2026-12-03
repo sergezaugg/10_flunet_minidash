@@ -5,7 +5,6 @@
 --------------------*/
 
 
-
 /* PANEL FLOATING TITLES */
 
 .st-key-cont00, .st-key-cont01, .st-key-cont02,
@@ -39,18 +38,6 @@
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 /* Main title in top bar */
 .app-title {
     position: fixed;
@@ -82,9 +69,8 @@
 }
 
 
-/* =========================
-   Header and navigation
-========================= */
+/* Header and navigation */
+
 
 [data-testid="stHeader"] {
     height: 3.1rem;
@@ -140,9 +126,7 @@
 }
 
 
-/* =========================
-   Dividers
-========================= */
+/* Dividers */
 
 div[data-testid="stElementContainer"]:has(hr) {
     margin-top: -1.9rem !important;
@@ -150,9 +134,7 @@ div[data-testid="stElementContainer"]:has(hr) {
 }
 
 
-/* =========================
-   Beta notice
-========================= */
+/* Beta notice */
 
 .beta-info {
     position: fixed;
@@ -167,9 +149,7 @@ div[data-testid="stElementContainer"]:has(hr) {
 }
 
 
-/* =========================
-   Copyright / version label
-========================= */
+/* Copyright / version label */
 
 .app-label {
     position: fixed;
