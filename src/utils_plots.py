@@ -121,7 +121,7 @@ def make_mini_trace_slope(row, height_row, df_for_trace, xrange, stats_x_range):
         line=dict(color = cc["traces"]["hot"]), 
         showlegend=False)
     fig.add_hline(y=row['INF_ALL_BASELINE'], line_width=1, line_dash="dot", line_color="green")
-    fig.add_vline(x=stats_x_range[0], line_width=1, line_dash="dot", line_color="red")
+    fig.add_vline(x=stats_x_range[0], line_width=1, line_dash="dot", line_color="grey")
     fig.update_layout(margin=dict(l=10, r=10, t=10, b=10), xaxis_title=None, yaxis_title=None)
     fig.update_xaxes(showline = True, linewidth=0.8, mirror=True, range=xrange, showgrid=False)
     fig.update_yaxes(showline = True, linewidth=0.8, mirror=True, rangemode="tozero", showgrid=False) 
@@ -159,7 +159,7 @@ def make_mini_trace_baseline(row, height_row, df_for_trace, trace_x_range, stats
     fig.update_yaxes(showline = True, linewidth=0.8, mirror=True, rangemode="tozero",)
     fig.add_hline(y=row['INF_ALL_BASELINE'], line_width=1, line_dash="dot", line_color="green")
     fig.add_hrect(y0=0.0, y1=row['INF_ALL_BASELINE'], fillcolor="pink", opacity=0.10, line_width=0, layer="below")
-    fig.add_vline(x=stats_x_range[0], line_width=1, line_dash="dot", line_color="red")
+    fig.add_vline(x=stats_x_range[0], line_width=1, line_dash="dot", line_color="grey")
     return fig
 
 
@@ -248,10 +248,13 @@ def make_geo_map(df, var, colormap, height, range_color, legend_title, proj = "m
         projection_scale=0.99,   
     )
 
-    bar_dict = dict(title=dict(text=legend_title, side="right"), len=0.6, thickness=12,)
+    bar_dict = dict(title=dict(text=legend_title, side="right"), len=0.8, thickness=12,
+                    orientation="v", 
+                    x=1.05, xanchor="left", 
+                    y=0.05, yanchor="bottom")
     if col_bar_horiz :
         bar_dict = dict(title=dict(text=legend_title, side="top"),
-                    orientation="h", x=0.5, xanchor="center", y=0.95, yanchor="bottom", len=0.8, thickness=12,)
+                    orientation="h", x=0.5, xanchor="center", y=0.75, yanchor="bottom", len=0.8, thickness=12,)
 
     fig.update_layout(
         margin=dict(l=0, r=0, t=0, b=0),

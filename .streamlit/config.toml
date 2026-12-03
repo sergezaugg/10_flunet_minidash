@@ -1,10 +1,11 @@
 [theme]
 
 base = "dark"
-primaryColor = "#ee2a2a"
+#primaryColor = "#ee2a2a"
+primaryColor = "#C4B5FD"
 backgroundColor = "#000000"
-secondaryBackgroundColor = "#111111"
-textColor = "#ffffff"
+secondaryBackgroundColor = "#15121D"
+textColor = "#EDE9FE"
 
 borderColor = "#555755"
 dataframeHeaderBackgroundColor = "#1F2128"

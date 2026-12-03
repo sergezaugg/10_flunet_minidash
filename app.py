@@ -17,7 +17,7 @@ prepare_flunet_data = st.cache_data(prepare_flunet_data)
 
 #------------------------------
 # prepare app 
-st.set_page_config(layout = "wide", initial_sidebar_state = "expanded", page_title="Global Influenza Monitor", page_icon='pics/z_logo_red.png')
+st.set_page_config(layout = "wide", initial_sidebar_state = "expanded", page_title="Global Influenza Monitor", page_icon='pics/z_logo_violet.png')
 
 # load styles 
 css = Path("styles/styles.css").read_text(encoding="utf-8")
@@ -28,7 +28,7 @@ st.html("""<div class="app-label">v1.0.0-β<br>© 2026 Serge Zaugg</div>""")
 st.markdown("""<div class="app-title">Global Influenza Monitor</div>""", unsafe_allow_html=True)
 
 
-st.logo(image='pics/z_logo_red.png', size="large", link="https://github.com/sergezaugg")
+st.logo(image='pics/z_logo_violet.png', size="large", link="https://github.com/sergezaugg")
 pd.set_option('display.max_rows', 500)
 
 #------------------------------
@@ -133,9 +133,9 @@ with st.sidebar:
     # st.markdown(f"""## :primary[**Global Influenza Monitor**] """)
     st.markdown("""
     <div style="line-height: 1.3; margin-bottom: 0.9em;">
-        <div>Data Hash: <code style="color:#ee2a2a">{}</code></div>
-        <div>Downloaded: <code style="color:#ee2a2a">{}</code></div>
-        <div>Reference date: <code style="color:#ee2a2a">{}</code></div>
+        <div>Data Hash: <code style="color:#C4B5FD">{}</code></div>
+        <div>Downloaded: <code style="color:#C4B5FD">{}</code></div>
+        <div>Reference date: <code style="color:#C4B5FD">{}</code></div>
     </div>
     """.format(
         ss.sha256_download[:12], 

@@ -21,10 +21,9 @@ with st.sidebar:
     source_options = ["COMBINED", "SENTINEL", "NONSENTINEL", "NOTDEFINED", ]
     sel_source = st.radio("Data Source", options=source_options, index=0, key="k_p13_01")
     all_recent_dates = pd.Series(ss.df_metri_merged["ISO_WEEKSTARTDATE"].unique()).sort_values()
-    li_colormaps = ["Bluered", "Viridis", "Plasma", "Balance", "RdYlGn_r", "Reds"]
-    # sel_colormap_age = st.selectbox("Colormap Age", options = li_colormaps, index=1, key="k_p13_03a", placeholder="select ...")
-    # sel_colormap_bl = st.selectbox("Colormap Burden", options = li_colormaps, index=1, key="k_p13_03b", placeholder="select ...")
-    # sel_colormap_ma = st.selectbox("Colormap Trend", options = li_colormaps, index=1, key="k_p13_03c", placeholder="select ...")
+    li_colormaps = ["Viridis", "Plasma", "Bluered", "Balance", "Reds"]
+    sel_colormap = st.selectbox("Colormap Age", options = li_colormaps, index=0, key="k_p13_03a", placeholder="select ...")
+   
 
 # prepare BURDEN
 df_metri_bl = ss.df_metri_merged
@@ -106,13 +105,13 @@ st.markdown("""
 # render plots
 
 
-fig_geo_age = make_geo_map(df_dat_map_age, "days_since", "RdYlGn_r", height = 222, range_color = [0, 20+ss.nw_global*7],
+fig_geo_age = make_geo_map(df_dat_map_age, "days_since", sel_colormap + "_r", height = 205, range_color = [0, 20+ss.nw_global*7],
     proj = None,  legend_title = "Data age [Days]" )
 
-fig_geo_bl = make_geo_map(df_dat_map_bl, "REL_BURDEN", "Viridis", height = 222, range_color = [0.0, 2.0], 
+fig_geo_bl = make_geo_map(df_dat_map_bl, "REL_BURDEN", sel_colormap, height = 215, range_color = [0.0, 2.0], 
     proj = "mollweide", legend_title = "Relative Burden") 
 
-fig_geo_ma = make_geo_map(df_dat_map_ma, "PERC_CHANGE", "Bluered", height = 222, range_color = [-55,55], 
+fig_geo_ma = make_geo_map(df_dat_map_ma, "PERC_CHANGE", sel_colormap, height = 215, range_color = [-55,55], 
     proj = "mollweide", legend_title = "Trend (Percent change)") 
 
 
@@ -137,7 +136,7 @@ with cont11:
 
 with cont02:
     st.caption("")
-    st.info("coming soon", width = 200)
+    st.caption("coming soon", width = 200)
 
 
 # quick overview of stale and fresh data 
@@ -146,16 +145,16 @@ with cont01:
     x1, x2 = st.columns([1,1])
     with x1:
         st.text("Countries with +1 one fresh series")
-        st.markdown(f"<p style='color: #00dd00; font-size:1.80rem; font-weight:600;'>N = {int(n_countries_remain)}</p>",
+        st.markdown(f"<p style='color: #EDE9FE; font-size:1.80rem; font-weight:600;'>N = {int(n_countries_remain)}</p>",
             unsafe_allow_html=True)
     with x2:
         st.text("Countries with all series stale")
-        st.markdown(f"<p style='color: #dd0000; font-size:1.80rem; font-weight:600;'>N = {int(n_countries_stale)}</p>",
+        st.markdown(f"<p style='color: #EDE9FE; font-size:1.80rem; font-weight:600;'>N = {int(n_countries_stale)}</p>",
                 unsafe_allow_html=True)
 
 with cont20:
     st.caption("")
-    with st.container(border=False, height = 250):
+    with st.container(border=False, height = 200):
         c1, c2  = st.columns([30, 90])
         for i, row in df_metri_bl.iterrows():
             with c1:
@@ -168,7 +167,7 @@ with cont20:
 
 with cont21:
     st.caption("")
-    with st.container(border=False, height = 250):
+    with st.container(border=False, height = 200):
         c1, c2  = st.columns([30, 90])
         for i, row in df_metri_ma.iterrows():
             with c1:
