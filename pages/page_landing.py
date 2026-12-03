@@ -78,8 +78,8 @@ cont02 = c02.container(border=True, height = 240, key = "cont02")
 cont10 = c10.container(border=True, height = 250, key = "cont10")
 cont11 = c11.container(border=True, height = 250, key = "cont11")
 
-cont20 = c20.container(border=True, height = 250, key = "cont20")
-cont21 = c21.container(border=True, height = 250, key = "cont21")
+cont20 = c20.container(border=True, height = 500, key = "cont20")
+cont21 = c21.container(border=True, height = 500, key = "cont21")
 
 
 
@@ -87,7 +87,7 @@ cont21 = c21.container(border=True, height = 250, key = "cont21")
 #----------------------------------------------
 # render plots
 
-fig_geo_age = make_geo_map(df_dat_map_age, "days_since", sel_colormap + "_r", height = 205, range_color = [0, 20+ss.nw_global*7],
+fig_geo_age = make_geo_map(df_dat_map_age, "days_since", "Greys", height = 205, range_color = [0, 20+ss.nw_global*7],
     proj = None,  legend_title = "Data age [Days]" )
 
 fig_geo_bl = make_geo_map(df_dat_map_bl, "REL_BURDEN", sel_colormap, height = 215, range_color = [0.0, 2.0], 
@@ -102,7 +102,6 @@ fig_geo_ma = make_geo_map(df_dat_map_ma, "PERC_CHANGE", sel_colormap, height = 2
 # display in pre-organized containers
        
 with cont00:
-    # st.caption("Overview of data age")
     st.plotly_chart(fig_geo_age, width='stretch', config={"scrollZoom": True, "displayModeBar": True,}, key = "k_geo_age01")
 
 with cont10:
@@ -128,34 +127,45 @@ with cont01:
         st.markdown(f"<p style='color: #EDE9FE; font-size:1.80rem; font-weight:600;'>N = {int(n_countries_stale)}</p>",
                 unsafe_allow_html=True)
 
+
+
+@st.cache_data(show_spinner = "Rendering mini-traces")
+def load_minimap_bl(df, dft):
+    c1, c2  = st.columns([30, 90])
+    for i, row in df.iterrows():
+        with c1:
+            make_metric_items_baseline(row, height_row = rowheight)
+        with c2:
+            with st.container(border=True, height=rowheight):
+                st.plotly_chart(
+                    make_mini_trace_baseline(row, rowheight, dft, ss.trace_x_range_bl, ss.stats_x_range_bl),   
+                    width='stretch', 
+                    config={"scrollZoom": False, "displayModeBar": False,},
+                    key = "k_mtra_bl_01" + str(i))
+
+
+@st.cache_data(show_spinner = "Rendering mini-traces")
+def load_minimap_ma(df, dft):
+    c1, c2  = st.columns([30, 90])
+    for i, row in df.iterrows():
+        with c1:
+            make_metric_items_slope(row, height_row = rowheight)
+        with c2:
+            with st.container(border=True, height=rowheight):
+                st.plotly_chart(
+                    make_mini_trace_slope(row, rowheight, dft, ss.trace_x_range_ma, ss.stats_x_range_ma),
+                    width='stretch', 
+                    config={"scrollZoom": False, "displayModeBar": False,},
+                    key = "k_mtra_ma_01" + str(i))
+
 with cont20:
     st.caption("")
-    with st.container(border=False, height = 200):
-        c1, c2  = st.columns([30, 90])
-        for i, row in df_metri_bl.iterrows():
-            with c1:
-                make_metric_items_baseline(row, height_row = rowheight)
-            with c2:
-                with st.container(border=True, height=rowheight):
-                    st.plotly_chart(
-                        make_mini_trace_baseline(row, rowheight, df_trace_bl, ss.trace_x_range_bl, ss.stats_x_range_bl),   
-                        width='stretch', config={"staticPlot": True},
-                        key = "k_mtra_bl_01" + str(i))
+    with st.container(border=False, height = 450):
+        load_minimap_bl(df = df_metri_bl, dft = df_trace_bl)
 
 with cont21:
     st.caption("")
-    with st.container(border=False, height = 200):
-        c1, c2  = st.columns([30, 90])
-        for i, row in df_metri_ma.iterrows():
-            with c1:
-                make_metric_items_slope(row, height_row = rowheight)
-            with c2:
-                with st.container(border=True, height=rowheight):
-                    st.plotly_chart(
-                        make_mini_trace_slope(row, rowheight, df_trace_ma, ss.trace_x_range_ma, ss.stats_x_range_ma),
-                        width='stretch', config={"staticPlot": True},
-                        key = "k_mtra_ma_01" + str(i))
-
-
+    with st.container(border=False, height = 450):
+        load_minimap_ma(df = df_metri_ma, dft = df_trace_ma)
 
 
