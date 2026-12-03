@@ -10,8 +10,8 @@
 
 ### Dependencies
 - Python 3.12 
-- Streamlit 1.64.0
-- Plotly 7.1.0
+- Streamlit
+- Plotly
 - github.com/sergezaugg/10_flunet_preprocessing
 
 ### Dependencies Data Source
