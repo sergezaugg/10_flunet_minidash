@@ -155,12 +155,7 @@ p12 = st.Page("pages/page_refresh.py", title="Maintenance", visibility="visible"
 pg = st.navigation([p05, p10, p11, p12,], position="sidebar")
 
 
-# with st.sidebar:
-#     # # st.page_link(p10, label="About", icon=":material/menu_book:", use_container_width=True)
-#     # st.page_link(p11, label="Disclaimer", icon=":material/info:", use_container_width=True)
-#     # st.page_link(p12, label="Maintenance", icon=":material/handyman:", use_container_width=True)
-#     # # st.caption(" ") # small trick to have above text and link-regions aligned
-#     st.divider()
+
 
 
 pg.run()
