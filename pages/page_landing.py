@@ -8,21 +8,22 @@ import plotly.express as px
 import numpy as np 
 import pandas as pd
 import streamlit as st
-from src.utils_plots import make_bar_plot_pages_10_13, make_geo_map
+from src.utils_plots import make_geo_map
 from src.utils_pages import prep_fo_map
 from src.utils_pages import prep_for_metric_boxes
 from src.utils_plots import make_metric_items_slope,    make_mini_trace_slope
 from src.utils_plots import make_metric_items_baseline, make_mini_trace_baseline
 
 
+rowheight = 150 # metrics and mini-maps
+
 with st.sidebar:
     source_options = ["COMBINED", "SENTINEL", "NONSENTINEL", "NOTDEFINED", ]
     sel_source = st.radio("Data Source", options=source_options, index=0, key="k_p13_01")
     all_recent_dates = pd.Series(ss.df_metri_merged["ISO_WEEKSTARTDATE"].unique()).sort_values()
-    li_colormaps = ["Bluered", "Viridis", "Plasma", "Balance", "RdYlGn_r", "Reds"]
-    # sel_colormap_age = st.selectbox("Colormap Age", options = li_colormaps, index=1, key="k_p13_03a", placeholder="select ...")
-    # sel_colormap_bl = st.selectbox("Colormap Burden", options = li_colormaps, index=1, key="k_p13_03b", placeholder="select ...")
-    # sel_colormap_ma = st.selectbox("Colormap Trend", options = li_colormaps, index=1, key="k_p13_03c", placeholder="select ...")
+    li_colormaps = ["Viridis", "Plasma", "Bluered", "Balance", "Reds"]
+    sel_colormap = st.selectbox("Colormap Age", options = li_colormaps, index=0, key="k_p13_03a", placeholder="select ...")
+   
 
 # prepare BURDEN
 df_metri_bl = ss.df_metri_merged
@@ -67,71 +68,93 @@ n_countries_stale  = n_countries_all - n_countries_remain
 df_metri_ma, df_trace_ma = prep_for_metric_boxes(ss.df_metri_merged, ss.df_trace_ma, sel_source, outcome = 'PERC_CHANGE')
 df_metri_bl, df_trace_bl = prep_for_metric_boxes(ss.df_metri_merged, ss.df_trace_bl, sel_source, outcome = 'REL_BURDEN')
 
+
+
+
+
+
+
+#-------------------------------------------------
+# setup page layout 
+c00, c01, c02 = st.columns([6,4,8], border=False)
+c10, c11      = st.columns([9,9], border=False)
+c20, c21      = st.columns([9,9], border=False)
+
+cont00 = c00.container(border=True, height = 240, key = "cont00")
+cont01 = c01.container(border=True, height = 240, key = "cont01")
+cont02 = c02.container(border=True, height = 240, key = "cont02")
+
+cont10 = c10.container(border=True, height = 250, key = "cont10")
+cont11 = c11.container(border=True, height = 250, key = "cont11")
+
+cont20 = c20.container(border=True, height = 250, key = "cont20")
+cont21 = c21.container(border=True, height = 250, key = "cont21")
+
+
+st.markdown("""
+<style>
+
+</style>
+""", unsafe_allow_html=True)
+
+
+
+
+
 #----------------------------------------------
 # render plots
 
 
-fig_geo_age = make_geo_map(df_dat_map_age, "days_since", "RdYlGn_r", height = 260, range_color = [0, 20+ss.nw_global*7],
-    proj = "mollweide",  legend_title = "Data age [Days]" )
+fig_geo_age = make_geo_map(df_dat_map_age, "days_since", sel_colormap + "_r", height = 205, range_color = [0, 20+ss.nw_global*7],
+    proj = None,  legend_title = "Data age [Days]" )
 
-
-
-fig_geo_bl = make_geo_map(df_dat_map_bl, "REL_BURDEN", "Viridis", height = 260, range_color = [0.0, 2.0], 
+fig_geo_bl = make_geo_map(df_dat_map_bl, "REL_BURDEN", sel_colormap, height = 215, range_color = [0.0, 2.0], 
     proj = "mollweide", legend_title = "Relative Burden") 
 
-# if df_dat_map_bl.shape[0] > 0:
-#     fig_bar_bl = make_bar_plot_pages_10_13(df_dat_map_bl, xvar = "REL_BURDEN", xlabel = "Relative Burden", height = 300, 
-#     colormap = "Viridis", range_color = [0,5],)
-
-
-fig_geo_ma = make_geo_map(df_dat_map_ma, "PERC_CHANGE", "Bluered", height = 260, range_color = [-55,55], 
+fig_geo_ma = make_geo_map(df_dat_map_ma, "PERC_CHANGE", sel_colormap, height = 215, range_color = [-55,55], 
     proj = "mollweide", legend_title = "Trend (Percent change)") 
 
-# if df_dat_map_ma.shape[0] > 0:
-#     fig_bar_ma = make_bar_plot_pages_10_13(df_dat_map_ma, xvar = "PERC_CHANGE", xlabel = "Trend (Percent change)", height = 300, 
-#         colormap = "Bluered", range_color = [-55,55])
 
 
+#----------------------------------------------
+# display in pre-organized containers
 
-col1, col2 = st.columns([6,6])
-
-with col1:
 
         
-    with st.container(border=True, height = 300):
-        st.plotly_chart(fig_geo_age, use_container_width=True, config={"displayModeBar": False})
+with cont00:
+    # st.caption("Overview of data age")
+    st.plotly_chart(fig_geo_age, width='stretch', config={"scrollZoom": True, "displayModeBar": True,}, key = "k_geo_age01")
 
 
-    with st.container(border=True, height = 300):
-        st.plotly_chart(fig_geo_bl, use_container_width=True, config={"scrollZoom": True, "displayModeBar": False,},)
+with cont10:
+    st.plotly_chart(fig_geo_bl, width='stretch', config={"scrollZoom": True, "displayModeBar": True,}, key = "k_geo_bl01")
 
 
-    with st.container(border=True, height = 300):
-        st.plotly_chart(fig_geo_ma, use_container_width=True, config={"scrollZoom": True, "displayModeBar": False,},)
+with cont11:
+    st.plotly_chart(fig_geo_ma, width='stretch', config={"scrollZoom": True, "displayModeBar": True,}, key = "k_geo_ma01")
 
 
+with cont02:
+    st.caption("")
+    st.caption("coming soon", width = 200)
 
 
-
-with col2:
-
-    # quick overview of stale and fresh data 
-    with st.container(border=True, height = 300):
-        x1, x2 = st.columns([1,1])
-        with x1:
-            st.text("Countries with at least one fresh series")
-            st.markdown(f"<p style='color: #00dd00; font-size:1.80rem; font-weight:600;'>N = {int(n_countries_remain)}</p>",
+# quick overview of stale and fresh data 
+with cont01:
+    st.caption("")
+    x1, x2 = st.columns([1,1])
+    with x1:
+        st.text("Countries with +1 one fresh series")
+        st.markdown(f"<p style='color: #EDE9FE; font-size:1.80rem; font-weight:600;'>N = {int(n_countries_remain)}</p>",
+            unsafe_allow_html=True)
+    with x2:
+        st.text("Countries with all series stale")
+        st.markdown(f"<p style='color: #EDE9FE; font-size:1.80rem; font-weight:600;'>N = {int(n_countries_stale)}</p>",
                 unsafe_allow_html=True)
-        with x2:
-            st.text("Countries with all series stale")
-            st.markdown(f"<p style='color: #dd0000; font-size:1.80rem; font-weight:600;'>N = {int(n_countries_stale)}</p>",
-                    unsafe_allow_html=True)
 
-
-    
-    rowheight = 150
-
-    with st.container(border=True, height = 300):
+with cont20:
+    st.caption("")
+    with st.container(border=False, height = 200):
         c1, c2  = st.columns([30, 90])
         for i, row in df_metri_bl.iterrows():
             with c1:
@@ -140,9 +163,12 @@ with col2:
                 with st.container(border=True, height=rowheight):
                     st.plotly_chart(
                         make_mini_trace_baseline(row, rowheight, df_trace_bl, ss.trace_x_range_bl, ss.stats_x_range_bl),   
-                        use_container_width=True, config={"staticPlot": True})
+                        width='stretch', config={"staticPlot": True},
+                        key = "k_mtra_bl_01" + str(i))
 
-    with st.container(border=True, height = 300):
+with cont21:
+    st.caption("")
+    with st.container(border=False, height = 200):
         c1, c2  = st.columns([30, 90])
         for i, row in df_metri_ma.iterrows():
             with c1:
@@ -151,7 +177,8 @@ with col2:
                 with st.container(border=True, height=rowheight):
                     st.plotly_chart(
                         make_mini_trace_slope(row, rowheight, df_trace_ma, ss.trace_x_range_ma, ss.stats_x_range_ma),
-                        use_container_width=True, config={"staticPlot": True})
+                        width='stretch', config={"staticPlot": True},
+                        key = "k_mtra_ma_01" + str(i))
 
 
 

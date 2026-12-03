@@ -17,7 +17,7 @@ prepare_flunet_data = st.cache_data(prepare_flunet_data)
 
 #------------------------------
 # prepare app 
-st.set_page_config(layout = "wide", initial_sidebar_state = "expanded", page_title="Global Influenza Monitor", page_icon='pics/z_logo_red.png')
+st.set_page_config(layout = "wide", initial_sidebar_state = "expanded", page_title="Global Influenza Monitor", page_icon='pics/z_logo_violet.png')
 
 # load styles 
 css = Path("styles/styles.css").read_text(encoding="utf-8")
@@ -25,7 +25,10 @@ st.html(f"<style>{css}</style>")
 # beta info top-left, v & (c) info bottom-left, logo
 st.html("""<div class="beta-info">BETA</div>""")
 st.html("""<div class="app-label">v1.0.0-β<br>© 2026 Serge Zaugg</div>""")
-st.logo(image='pics/z_logo_red.png', size="large", link="https://github.com/sergezaugg")
+st.markdown("""<div class="app-title">Global Influenza Monitor</div>""", unsafe_allow_html=True)
+
+
+st.logo(image='pics/z_logo_violet.png', size="large", link="https://github.com/sergezaugg")
 pd.set_option('display.max_rows', 500)
 
 #------------------------------
@@ -127,12 +130,12 @@ for key in list(st.session_state.keys()):
 #------------------------------
 # build app's visible  frontend
 with st.sidebar:
-    st.markdown(f"""## :primary[**Global Influenza Monitor**] """)
+    # st.markdown(f"""## :primary[**Global Influenza Monitor**] """)
     st.markdown("""
     <div style="line-height: 1.3; margin-bottom: 0.9em;">
-        <div>Data Hash: <code style="color:#ee2a2a">{}</code></div>
-        <div>Downloaded: <code style="color:#ee2a2a">{}</code></div>
-        <div>Reference date: <code style="color:#ee2a2a">{}</code></div>
+        <div>Data Hash: <code style="color:#C4B5FD">{}</code></div>
+        <div>Downloaded: <code style="color:#C4B5FD">{}</code></div>
+        <div>Reference date: <code style="color:#C4B5FD">{}</code></div>
     </div>
     """.format(
         ss.sha256_download[:12], 
@@ -146,18 +149,13 @@ with st.sidebar:
 # make navigation
 p05 = st.Page("pages/page_landing.py", title="Flu Monitor", visibility="visible", default = True)
 p10 = st.Page("pages/page_info.py", title="About", visibility="visible")
-p11 = st.Page("pages/page_disclaimer.py", title="Disclaimer", visibility="hidden")
-p12 = st.Page("pages/page_refresh.py", title="Maintenance", visibility="hidden")
+p11 = st.Page("pages/page_disclaimer.py", title="Disclaimer", visibility="visible")
+p12 = st.Page("pages/page_refresh.py", title="Maintenance", visibility="visible")
 
-pg = st.navigation([p05, p10, p11, p12,], position="top")
+pg = st.navigation([p05, p10, p11, p12,], position="sidebar")
 
 
-with st.sidebar:
-    # st.page_link(p10, label="About", icon=":material/menu_book:", use_container_width=True)
-    st.page_link(p11, label="Disclaimer", icon=":material/info:", use_container_width=True)
-    st.page_link(p12, label="Maintenance", icon=":material/handyman:", use_container_width=True)
-    # st.caption(" ") # small trick to have above text and link-regions aligned
-    st.divider()
+
 
 
 pg.run()

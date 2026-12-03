@@ -14,7 +14,7 @@ FLUNET_META_URL = "https://xmart-api-public.who.int/FLUMART/VIW_FLU_METADATA?$fo
 cc = {
     "traces": {
         "basic": "#d2f4f9",
-        "hot": "#fb2d2d",
+        "hot": "#8B5CF6",
     },
     "types": {
         "a": "#05fa42",

@@ -5,23 +5,80 @@
 --------------------*/
 
 
-/* =========================
-   Main page layout
-========================= */
+
+/* PANEL FLOATING TITLES */
+
+.st-key-cont00, .st-key-cont01, .st-key-cont02,
+.st-key-cont10, .st-key-cont11,
+.st-key-cont20, .st-key-cont21 {
+    position: relative;
+}
+
+.st-key-cont00::before { content: "Data Age - Map"; }
+.st-key-cont01::before { content: "Data Age - Overview"; }
+.st-key-cont02::before { content: "Explore data per-country"; }
+.st-key-cont10::before { content: "Relative Burden - Map"; }
+.st-key-cont11::before { content: "Percent Change - Map"; }
+.st-key-cont20::before { content: "Relative Burden - Ranked mini-traces (scrollable)"; }
+.st-key-cont21::before { content: "Percent Change - Ranked mini-traces (scrollable)"; }
+
+.st-key-cont00::before, .st-key-cont01::before,
+.st-key-cont02::before, .st-key-cont10::before,
+.st-key-cont11::before, .st-key-cont20::before,
+.st-key-cont21::before {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    z-index: 10;
+    padding: 0 6px;
+    background: var(--background-color);
+    color: #999999;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Main title in top bar */
+.app-title {
+    position: fixed;
+    top: 9px;
+    font-size: 27px;
+    font-weight: 600;
+    color: #eee4e4;
+    z-index: 999999;
+    pointer-events: none;
+    margin-left: 4rem;
+}
+
+
+/* Main page layout */
 
 .block-container {
     max-width: 1500px;
     min-width: 1400px;
-    padding-left: 2rem;
-    padding-right: 2rem;
-    margin-left: auto;
+    margin-left: 0.5rem;
     margin-right: auto;
-    box-sizing: border-box;
 }
 
 [data-testid="stMainBlockContainer"] {
-    padding-top: 5rem;
-    padding-left: 1.8rem;
+    /* padding-top: 0rem;
+    padding-left: 1.8rem; */
+    padding-top: 0rem !important;
+    margin-top: 1.1rem !important;
+    padding-left: 0.9rem;
 }
 
 
@@ -30,8 +87,8 @@
 ========================= */
 
 [data-testid="stHeader"] {
-    height: 4.1rem;
-    min-height: 4rem;
+    height: 3.1rem;
+    min-height: 3rem;
 }
 
 .stAppHeader {
@@ -101,7 +158,8 @@ div[data-testid="stElementContainer"]:has(hr) {
     position: fixed;
     top: 50px;
     left: 20px;
-    color: #ee2a2a;
+    /* color: #ee2a2a; */
+    color: #C4B5FD;
     font-size: 15px;
     line-height: 1.4;
     z-index: 999999;
