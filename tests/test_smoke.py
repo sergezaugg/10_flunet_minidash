@@ -1,4 +1,8 @@
+#--------------------             
+# Author : Serge Zaugg
+# Description : test function fo CI
 # python -m pytest tests/test_smoke.py -v -s
+#--------------------
 
 from pathlib import Path
 from streamlit.testing.v1 import AppTest
