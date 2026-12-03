@@ -2,10 +2,8 @@
 
 ### Features
 - Global influenza surveillance overview
-- Baseline and trend calculations
 - Geo overview with maps
 - Identification of recent activity 
-- Country-level trend analysis
 
 ### Preview
 <img src="pics/app_screenshot.png" width="500">
@@ -41,18 +39,7 @@
 
 ### Project Structure
 ```text
-10_flunet_dashboard/
-├── .streamlit/          # Streamlit configuration and theme
-├── historical_data/     # Historical data files
-├── pages/               # Pages for the frontend 
-├── pics/                # Images and logos
-├── src/                 # Data processing and reusable utilities
-├── app.py               # Main app's entry point
-├── config.py            # Application configuration
-├── requirements.txt     # Python dependencies
-├── .gitignore           # Git ignore rules
-├── LICENSE              # MIT License
-└── README.md            # Project documentation
+coming soon ...
 ```
 
 ### Credits
