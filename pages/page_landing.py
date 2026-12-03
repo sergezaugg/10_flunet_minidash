@@ -123,15 +123,15 @@ fig_geo_ma = make_geo_map(df_dat_map_ma, "PERC_CHANGE", sel_colormap, height = 2
         
 with cont00:
     # st.caption("Overview of data age")
-    st.plotly_chart(fig_geo_age, width='stretch', config={"scrollZoom": True, "displayModeBar": True,})
+    st.plotly_chart(fig_geo_age, width='stretch', config={"scrollZoom": True, "displayModeBar": True,}, key = "k_geo_age01")
 
 
 with cont10:
-    st.plotly_chart(fig_geo_bl, width='stretch', config={"scrollZoom": True, "displayModeBar": True,},)
+    st.plotly_chart(fig_geo_bl, width='stretch', config={"scrollZoom": True, "displayModeBar": True,}, key = "k_geo_bl01")
 
 
 with cont11:
-    st.plotly_chart(fig_geo_ma, width='stretch', config={"scrollZoom": True, "displayModeBar": True,},)
+    st.plotly_chart(fig_geo_ma, width='stretch', config={"scrollZoom": True, "displayModeBar": True,}, key = "k_geo_ma01")
 
 
 with cont02:
@@ -163,7 +163,8 @@ with cont20:
                 with st.container(border=True, height=rowheight):
                     st.plotly_chart(
                         make_mini_trace_baseline(row, rowheight, df_trace_bl, ss.trace_x_range_bl, ss.stats_x_range_bl),   
-                        width='stretch', config={"staticPlot": True})
+                        width='stretch', config={"staticPlot": True},
+                        key = "k_mtra_bl_01" + str(i))
 
 with cont21:
     st.caption("")
@@ -176,7 +177,8 @@ with cont21:
                 with st.container(border=True, height=rowheight):
                     st.plotly_chart(
                         make_mini_trace_slope(row, rowheight, df_trace_ma, ss.trace_x_range_ma, ss.stats_x_range_ma),
-                        width='stretch', config={"staticPlot": True})
+                        width='stretch', config={"staticPlot": True},
+                        key = "k_mtra_ma_01" + str(i))
 
 
 
