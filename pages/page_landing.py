@@ -129,7 +129,7 @@ with cont01:
 
 
 
-@st.cache_data(show_spinner = "Rendering mini-traces")
+# @st.cache_data(show_spinner = "Rendering mini-traces")
 def load_minimap_bl(df, dft):
     c1, c2  = st.columns([30, 90])
     for i, row in df.iterrows():
@@ -144,7 +144,7 @@ def load_minimap_bl(df, dft):
                     key = "k_mtra_bl_01" + str(i))
 
 
-@st.cache_data(show_spinner = "Rendering mini-traces")
+# @st.cache_data(show_spinner = "Rendering mini-traces")
 def load_minimap_ma(df, dft):
     c1, c2  = st.columns([30, 90])
     for i, row in df.iterrows():
