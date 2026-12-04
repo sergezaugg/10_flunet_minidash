@@ -78,8 +78,8 @@ cont02 = c02.container(border=True, height = 240, key = "cont02")
 cont10 = c10.container(border=True, height = 250, key = "cont10")
 cont11 = c11.container(border=True, height = 250, key = "cont11")
 
-cont20 = c20.container(border=True, height = 500, key = "cont20")
-cont21 = c21.container(border=True, height = 500, key = "cont21")
+cont20 = c20.container(border=True, height = 250, key = "cont20")
+cont21 = c21.container(border=True, height = 250, key = "cont21")
 
 
 
@@ -129,43 +129,74 @@ with cont01:
 
 
 
-# @st.cache_data(show_spinner = "Rendering mini-traces")
-def load_minimap_bl(df, dft):
-    c1, c2  = st.columns([30, 90])
-    for i, row in df.iterrows():
-        with c1:
-            make_metric_items_baseline(row, height_row = rowheight)
-        with c2:
-            with st.container(border=True, height=rowheight):
-                st.plotly_chart(
-                    make_mini_trace_baseline(row, rowheight, dft, ss.trace_x_range_bl, ss.stats_x_range_bl),   
-                    width='stretch', 
-                    config={"scrollZoom": False, "displayModeBar": False,},
-                    key = "k_mtra_bl_01" + str(i))
-
-
-# @st.cache_data(show_spinner = "Rendering mini-traces")
-def load_minimap_ma(df, dft):
-    c1, c2  = st.columns([30, 90])
-    for i, row in df.iterrows():
-        with c1:
-            make_metric_items_slope(row, height_row = rowheight)
-        with c2:
-            with st.container(border=True, height=rowheight):
-                st.plotly_chart(
-                    make_mini_trace_slope(row, rowheight, dft, ss.trace_x_range_ma, ss.stats_x_range_ma),
-                    width='stretch', 
-                    config={"scrollZoom": False, "displayModeBar": False,},
-                    key = "k_mtra_ma_01" + str(i))
+#----------------------------
+# Initialize navigation
+if "rank_bl" not in st.session_state:
+    st.session_state.rank_bl = 0
 
 with cont20:
-    st.caption("")
-    with st.container(border=False, height = 450):
-        load_minimap_bl(df = df_metri_bl, dft = df_trace_bl)
+    st.text("")
+    n = len(df_metri_bl)
+
+    c0, c1, c2 = st.columns([12, 30, 90])
+
+    with c0:
+        if st.button("▲", width="stretch", key = "k_b_1_bl"):
+            if st.session_state.rank_bl > 0:
+                st.session_state.rank_bl -= 1
+        if st.button("▼", width="stretch", key = "k_b_2_bl"):
+            if st.session_state.rank_bl < n - 1:
+                st.session_state.rank_bl += 1 
+        if st.button("Top", width="stretch", key = "k_b_3_bl"):
+            st.session_state.rank_bl = 0
+        st.caption("Rank " + str(st.session_state.rank_bl + 1))
+
+    # Display selected item
+    row_bl = df_metri_bl.iloc[st.session_state.rank_bl]
+
+    with c1:
+        make_metric_items_baseline(row_bl, height_row = rowheight)
+    with c2:
+        with st.container(border=True, height=rowheight):
+            st.plotly_chart(
+                make_mini_trace_baseline(row_bl, rowheight, df_trace_bl, ss.trace_x_range_bl, ss.stats_x_range_bl),   
+                width='stretch', 
+                config={"scrollZoom": False, "displayModeBar": False,},
+                )   
+
+#----------------------------
+# Initialize navigation
+if "rank_ma" not in st.session_state:
+    st.session_state.rank_ma = 0
 
 with cont21:
-    st.caption("")
-    with st.container(border=False, height = 450):
-        load_minimap_ma(df = df_metri_ma, dft = df_trace_ma)
+    st.text("")
+    n = len(df_metri_ma)
+
+    c0, c1, c2 = st.columns([12, 30, 90])
+
+    with c0:
+        if st.button("▲", width="stretch", key = "k_b_1_ma"):
+            if st.session_state.rank_ma > 0:
+                st.session_state.rank_ma -= 1
+        if st.button("▼", width="stretch", key = "k_b_2_ma"):
+            if st.session_state.rank_ma < n - 1:
+                st.session_state.rank_ma += 1 
+        if st.button("Top", width="stretch", key = "k_b_3_ma"):
+            st.session_state.rank_ma = 0
+        st.caption("Rank " + str(st.session_state.rank_ma + 1))
+
+    # Display selected item
+    row_ma = df_metri_ma.iloc[st.session_state.rank_ma]
+
+    with c1:
+        make_metric_items_slope(row_ma, height_row = rowheight)
+    with c2:
+        with st.container(border=True, height=rowheight):
+            st.plotly_chart(
+                make_mini_trace_slope(   row_ma, rowheight, df_trace_ma, ss.trace_x_range_ma, ss.stats_x_range_ma),
+                width='stretch', 
+                config={"scrollZoom": False, "displayModeBar": False,},
+                )   
 
 

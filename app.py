@@ -119,7 +119,8 @@ if "df_data" not in ss:
 # Protect widget keys from being deleted (for multi-page consistency across clicks)
 # official docu Option 4: Interrupt the widget clean-up process
 for key in list(st.session_state.keys()):
-    st.session_state[key] = st.session_state[key]
+    if not key.startswith("k_b_"): # exclude buttons who cannot be statefull by def
+        st.session_state[key] = st.session_state[key]
 
 # debug
 # st.write(ss.df_metri_merged)
@@ -145,11 +146,12 @@ with st.sidebar:
     
 # make navigation
 p05 = st.Page("pages/page_landing.py", title="Flu Monitor", visibility="visible", default = True)
+p05b = st.Page("pages/page_landing_b.py", title="Flu Monitor", visibility="visible")
 p10 = st.Page("pages/page_info.py", title="About", visibility="visible")
 p11 = st.Page("pages/page_disclaimer.py", title="Disclaimer", visibility="visible")
 p12 = st.Page("pages/page_refresh.py", title="Maintenance", visibility="visible")
 
-pg = st.navigation([p05, p10, p11, p12,], position="sidebar")
+pg = st.navigation([p05, p05b, p10, p11, p12,], position="sidebar")
 
 pg.run()
 
