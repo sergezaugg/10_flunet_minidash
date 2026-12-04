@@ -24,7 +24,7 @@ css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
 # beta info top-left, v & (c) info bottom-left, logo
 st.html("""<div class="beta-info">BETA</div>""")
-st.html("""<div class="app-label">v1.0.2-β<br>© 2026 Serge Zaugg</div>""")
+st.html("""<div class="app-label">v1.0.3-β<br>© 2026 Serge Zaugg</div>""")
 st.markdown("""<div class="app-title">Global Influenza Monitor</div>""", unsafe_allow_html=True)
 st.logo(image='pics/z_logo_lavender.png', size="large", link="https://github.com/sergezaugg")
 pd.set_option('display.max_rows', 500)
@@ -119,7 +119,8 @@ if "df_data" not in ss:
 # Protect widget keys from being deleted (for multi-page consistency across clicks)
 # official docu Option 4: Interrupt the widget clean-up process
 for key in list(st.session_state.keys()):
-    st.session_state[key] = st.session_state[key]
+    if not key.startswith("k_b_"): # exclude buttons who cannot be statefull by def
+        st.session_state[key] = st.session_state[key]
 
 # debug
 # st.write(ss.df_metri_merged)

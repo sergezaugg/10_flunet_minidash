@@ -1,9 +1,7 @@
-
 /*--------------------
  Author      : Serge Zaugg
  Description : Overall page styles (affects all pages)
 --------------------*/
-
 
 /* PANEL FLOATING TITLES */
 
@@ -18,8 +16,8 @@
 .st-key-cont02::before { content: "Explore data per-country"; }
 .st-key-cont10::before { content: "Relative Burden - Map"; }
 .st-key-cont11::before { content: "Percent Change - Map"; }
-.st-key-cont20::before { content: "Relative Burden - Ranked mini-traces (scrollable)"; }
-.st-key-cont21::before { content: "Percent Change - Ranked mini-traces (scrollable)"; }
+.st-key-cont20::before { content: "Relative Burden - Ranked mini-traces"; }
+.st-key-cont21::before { content: "Percent Change - Ranked mini-traces"; }
 
 .st-key-cont00::before, .st-key-cont01::before,
 .st-key-cont02::before, .st-key-cont10::before,
