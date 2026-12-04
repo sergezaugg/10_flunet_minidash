@@ -146,12 +146,11 @@ with st.sidebar:
     
 # make navigation
 p05 = st.Page("pages/page_landing.py", title="Flu Monitor", visibility="visible", default = True)
-p05b = st.Page("pages/page_landing_b.py", title="Flu Monitor", visibility="visible")
 p10 = st.Page("pages/page_info.py", title="About", visibility="visible")
 p11 = st.Page("pages/page_disclaimer.py", title="Disclaimer", visibility="visible")
 p12 = st.Page("pages/page_refresh.py", title="Maintenance", visibility="visible")
 
-pg = st.navigation([p05, p05b, p10, p11, p12,], position="sidebar")
+pg = st.navigation([p05, p10, p11, p12,], position="sidebar")
 
 pg.run()
 
