@@ -1,7 +1,7 @@
 # Global Influenza Monitor
 
 
-[![Python package tests](https://github.com/sergezaugg/10_flunet_minidash/actions/workflows/tests.yml/badge.svg)](https://github.com/sergezaugg/10_flunet_minidash/actions/workflows/tests.yml)
+[![Python package tests](https://github.com/sergezaugg/10_flunet_minidash/actions/workflows/st_smoke_test.yml/badge.svg)](https://github.com/sergezaugg/10_flunet_minidash/actions/workflows/st_smoke_test.yml)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 [![GitHub tag](https://img.shields.io/github/v/tag/sergezaugg/10_flunet_minidash)](https://github.com/sergezaugg/10_flunet_minidash/tags)
 ![License](https://img.shields.io/badge/license-MIT-green)
