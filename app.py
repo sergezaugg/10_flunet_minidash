@@ -3,6 +3,7 @@
 # Description : Main streamlit entry point
 # run locally : streamlit run stmain.py
 # pip install --upgrade git+https://github.com/sergezaugg/10_flunet_preprocessing.git@main
+# pip install --upgrade "git+https://github.com/sergezaugg/10_flunet_preprocessing.git@v1.0.4"
 #--------------------
 
 import pandas as pd
@@ -39,12 +40,14 @@ if "df_data" not in ss:
         # (1) advanced pre-processing (slope / percent change)
         "time_range_trace_ma" : 40, # 15
         "time_range_stats_ma" : 6, 
+        "ma_n_min" : 3, # min n to compute slope 
         "ma_bin_size" : 3, # 4
         "ma_degree" : 1,
         # (2) advanced pre-processing (burden / above Baseline)
         "time_range_basli_bl" : 52*4,
         "time_range_trace_bl" : 40,
         "time_range_stats_bl" : 6,
+        "bl_n_min" : 3, # min n to compute burden 
         "quantile_val" : 0.50, # 0.65 # originally 0.65
         "mad_factor" : 0.5,
         "tol_thld" : 10, # 10
