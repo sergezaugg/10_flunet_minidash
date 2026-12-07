@@ -31,8 +31,9 @@ df_dat_map_ma = out_li_ma[sel_source]
 
 # basic count summaries 
 n_all_countries = ss.df_dat['COUNTRY_CODE'].unique().shape[0]   
-n_burde_avail = out_li_bl["COMBINED"][['COUNTRY', 'REL_BURDEN']].drop_duplicates(subset=["COUNTRY"], keep="first").shape[0]
-n_trend_avail = out_li_ma["COMBINED"][['COUNTRY', 'PERC_CHANGE']].drop_duplicates(subset=["COUNTRY"], keep="first").shape[0]
+n_burde_avail = df_dat_map_bl[['COUNTRY', 'REL_BURDEN']].drop_duplicates(subset=["COUNTRY"], keep="first").shape[0]
+n_trend_avail = df_dat_map_ma[['COUNTRY', 'PERC_CHANGE']].drop_duplicates(subset=["COUNTRY"], keep="first").shape[0]
+
 
 # prepare metric boxes 
 df_metri_ma, df_trace_ma = prep_for_metric_boxes(ss.df_metri_ma, ss.df_trace_ma, sel_source, selector_var = "perc_change_is_max", outcome = 'PERC_CHANGE')
@@ -94,16 +95,14 @@ with cont01:
 
     # with grid.cell():
     grid.caption("Countries total")
-    grid.markdown(f"<p style='color: #EDE9FE; font-size:1.6rem; font-weight:600;'>N = {int(0)}</p>",
+    grid.markdown(f"<p style='color: #EDE9FE; font-size:1.6rem; font-weight:600;'>N = {int(n_all_countries)}</p>",
         unsafe_allow_html=True)
     grid.caption("Where recent burden can be derived")
-    grid.markdown(f"<p style='color: #EDE9FE; font-size:1.6rem; font-weight:600;'>N = {int(0)}</p>",
+    grid.markdown(f"<p style='color: #EDE9FE; font-size:1.6rem; font-weight:600;'>N = {int(n_burde_avail)}</p>",
             unsafe_allow_html=True)
     grid.caption("Where recent trend can be derived")
-    grid.markdown(f"<p style='color: #EDE9FE; font-size:1.6rem; font-weight:600;'>N = {int(0)}</p>",
+    grid.markdown(f"<p style='color: #EDE9FE; font-size:1.6rem; font-weight:600;'>N = {int(n_trend_avail)}</p>",
             unsafe_allow_html=True)
-
-
 
 #----------------------------
 # Initialize navigation
