@@ -8,7 +8,7 @@ import streamlit as st
 from src.utils_plots import make_geo_map
 from src.utils_pages import prep_fo_map
 from src.utils_pages import prep_for_metric_boxes
-from src.utils_plots import make_metric_items_slope,    make_mini_trace_slope
+from src.utils_plots import make_metric_items_slope,    make_mini_trace_slope, plot_trace_fragm
 from src.utils_plots import make_metric_items_baseline, make_mini_trace_baseline
 
 rowheight = 150 # metrics and mini-maps
@@ -41,11 +41,10 @@ df_metri_bl, df_trace_bl = prep_for_metric_boxes(ss.df_metri_bl, ss.df_trace_bl,
 
 #-------------------------------------------------
 # setup page layout 
-c00, c01, c02 = st.columns([4,4,8], border=False)
+c01, c02 = st.columns([4,16], border=False)
 c10, c11      = st.columns([9,9], border=False)
 c20, c21      = st.columns([9,9], border=False)
 
-cont00 = c00.container(border=True, height = 240, key = "cont00")
 cont01 = c01.container(border=True, height = 240, key = "cont01")
 cont02 = c02.container(border=True, height = 240, key = "cont02")
 
@@ -61,9 +60,6 @@ cont21 = c21.container(border=True, height = 250, key = "cont21")
 #----------------------------------------------
 # render plots
 
-# fig_geo_age = make_geo_map(df_dat_map_age, "days_since", "Greys", height = 205, range_color = [0, 20+ss.nw_global*7],
-#     proj = None,  legend_title = "Data age [Days]" )
-
 fig_geo_bl = make_geo_map(df_dat_map_bl, "REL_BURDEN", sel_colormap, height = 215, range_color = [0.0, 2.0], 
     proj = "mollweide", legend_title = "Relative Burden") 
 
@@ -74,15 +70,6 @@ fig_geo_ma = make_geo_map(df_dat_map_ma, "PERC_CHANGE", sel_colormap, height = 2
 
 #----------------------------------------------
 # display in pre-organized containers
-       
-with cont00:
-    st.caption("")
-    st.caption("Trend N weeks look-back: " + str(ss.param_li["time_range_stats_ma"]))
-    st.caption("Trend req weeks with data: " + str(ss.param_li["ma_n_min"]))
-    st.caption("Burden N weeks look-back: " + str(ss.param_li["time_range_stats_bl"]))
-    st.caption("Burden req weeks with data: " + str(ss.param_li["bl_n_min"]))
-
-    
 
 with cont10:
     st.plotly_chart(fig_geo_bl, width='stretch', config={"scrollZoom": True, "displayModeBar": True,}, key = "k_geo_bl01")
@@ -91,24 +78,36 @@ with cont11:
     st.plotly_chart(fig_geo_ma, width='stretch', config={"scrollZoom": True, "displayModeBar": True,}, key = "k_geo_ma01")
 
 with cont02:
-    st.caption("")
-    st.caption("coming soon", width = 200)
+    plot_trace_fragm(df = ss.df_data, ss = ss, height = 200)   
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # quick overview of stale and fresh data 
 with cont01:
     st.caption("")
-    grid = st.grid(columns=2, min_column_width = 30, gap="xxsmall", vertical_alignment = "center")
+    grid = st.grid(columns=2, min_column_width = 30, gap="small", vertical_alignment = "center")
 
     # with grid.cell():
     grid.caption("Countries total")
-    grid.markdown(f"<p style='color: #EDE9FE; font-size:1.6rem; font-weight:600;'>N = {int(n_all_countries)}</p>",
+    grid.markdown(f"<p style='color: #EDE9FE; font-size:1.3rem; font-weight:600;'>N = {int(n_all_countries)}</p>",
         unsafe_allow_html=True)
     grid.caption("Where recent burden can be derived")
-    grid.markdown(f"<p style='color: #EDE9FE; font-size:1.6rem; font-weight:600;'>N = {int(n_burde_avail)}</p>",
-            unsafe_allow_html=True)
+    grid.markdown(f"<p style='color: #EDE9FE; font-size:1.3rem; font-weight:600;'>N = {int(n_burde_avail)}</p>",
+        unsafe_allow_html=True)
     grid.caption("Where recent trend can be derived")
-    grid.markdown(f"<p style='color: #EDE9FE; font-size:1.6rem; font-weight:600;'>N = {int(n_trend_avail)}</p>",
-            unsafe_allow_html=True)
+    grid.markdown(f"<p style='color: #EDE9FE; font-size:1.3rem; font-weight:600;'>N = {int(n_trend_avail)}</p>",
+         unsafe_allow_html=True)
 
 #----------------------------
 # Initialize navigation

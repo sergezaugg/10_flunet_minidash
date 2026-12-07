@@ -120,6 +120,9 @@ if "df_data" not in ss:
     if "ALL_COUNTRIES" not in ss:
         ss.ALL_COUNTRIES    = ss.df_data['COUNTRY'].unique()
 
+    # if "all_countries" not in ss:
+    #     ss.all_countries    = ss.df_data['COUNTRY'].unique()
+
     #------------------------------
     # set widget defaults here if really needed here!
     ss.setdefault("k_who_06", ['CHE', 'ESP'])
@@ -157,7 +160,7 @@ p10 = st.Page("pages/page_info.py", title="About", visibility="visible")
 p11 = st.Page("pages/page_disclaimer.py", title="Disclaimer", visibility="visible")
 p12 = st.Page("pages/page_refresh.py", title="Maintenance", visibility="visible")
 
-pg = st.navigation([p05, p10, p11, p12,], position="sidebar")
+pg = st.navigation([p05, p10, p11, p12], position="sidebar")
 
 pg.run()
 
