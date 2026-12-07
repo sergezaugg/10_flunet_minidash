@@ -4,9 +4,6 @@
 #--------------------
 
 from streamlit import session_state as ss
-import plotly.express as px
-import numpy as np 
-import pandas as pd
 import streamlit as st
 from src.utils_plots import make_geo_map
 from src.utils_pages import prep_fo_map
@@ -19,40 +16,27 @@ rowheight = 150 # metrics and mini-maps
 with st.sidebar:
     source_options = ["COMBINED", "SENTINEL", "NONSENTINEL", "NOTDEFINED", ]
     sel_source = st.radio("Data Source", options=source_options, index=0, key="k_p13_01")
-    all_recent_dates = pd.Series(ss.df_metri_merged["ISO_WEEKSTARTDATE"].unique()).sort_values()
     li_colormaps = ["Viridis", "Plasma", "Bluered", "Balance", "Reds"]
     sel_colormap = st.selectbox("Colormap Age", options = li_colormaps, index=0, key="k_p13_03a", placeholder="select ...")
-   
+
 # prepare BURDEN
-df_metri_bl = ss.df_metri_merged
-out_li_bl = prep_fo_map(df_metri_bl)
+df_metri_bl = ss.df_metri_bl
+out_li_bl = prep_fo_map(df_metri_bl, selector_var = "rel_burden_is_max", outcome_var = "REL_BURDEN")
 df_dat_map_bl = out_li_bl[sel_source]
 
 # prepare TREND
-df_metri_ma = ss.df_metri_merged
-out_li_ma = prep_fo_map(df_metri_ma)
+df_metri_ma = ss.df_metri_ma
+out_li_ma = prep_fo_map(df_metri_ma, selector_var = "perc_change_is_max", outcome_var = "PERC_CHANGE")
 df_dat_map_ma = out_li_ma[sel_source]
-
 
 # basic count summaries 
 n_all_countries = ss.df_dat['COUNTRY_CODE'].unique().shape[0]   
 n_burde_avail = out_li_bl["COMBINED"][['COUNTRY', 'REL_BURDEN']].drop_duplicates(subset=["COUNTRY"], keep="first").shape[0]
 n_trend_avail = out_li_ma["COMBINED"][['COUNTRY', 'PERC_CHANGE']].drop_duplicates(subset=["COUNTRY"], keep="first").shape[0]
 
-
 # prepare metric boxes 
-df_metri_ma, df_trace_ma = prep_for_metric_boxes(ss.df_metri_merged, ss.df_trace_ma, sel_source, outcome = 'PERC_CHANGE')
-df_metri_bl, df_trace_bl = prep_for_metric_boxes(ss.df_metri_merged, ss.df_trace_bl, sel_source, outcome = 'REL_BURDEN')
-
-# st.write(ss.df_metri_merged.shape)
-# st.write(ss.df_metri_merged)
-# st.write(out_li_ma["COMBINED"][['COUNTRY', 'REL_BURDEN']])
-# st.write(ss.df_metri_merged.shape)
-
-
-
-
-
+df_metri_ma, df_trace_ma = prep_for_metric_boxes(ss.df_metri_ma, ss.df_trace_ma, sel_source, selector_var = "perc_change_is_max", outcome = 'PERC_CHANGE')
+df_metri_bl, df_trace_bl = prep_for_metric_boxes(ss.df_metri_bl, ss.df_trace_bl, sel_source, selector_var = "rel_burden_is_max",  outcome = 'REL_BURDEN')
 
 #-------------------------------------------------
 # setup page layout 

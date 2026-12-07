@@ -39,8 +39,8 @@ if "df_data" not in ss:
     param_li = {
         # (1) advanced pre-processing (slope / percent change)
         "time_range_trace_ma" : 40, # 15
-        "time_range_stats_ma" : 2 ,#  6, 
-        "ma_n_min" : 2 ,# 3, # min n to compute slope 
+        "time_range_stats_ma" : 6 ,#  6, 
+        "ma_n_min" : 3 ,# 3, # min n to compute slope 
         "ma_bin_size" : 3, # 4
         "ma_degree" : 1,
         # (2) advanced pre-processing (burden / above Baseline)
@@ -96,7 +96,8 @@ if "df_data" not in ss:
     ss.trace_x_range_bl = prep_li['trace_x_range_bl']
     ss.stats_x_range_bl = prep_li['stats_x_range_bl']
     # (3) combine bl and slope summaries
-    ss.df_metri_merged = prep_li['df_metri_merged']
+    ss.df_metri_bl = prep_li['df_metri_bl']
+    ss.df_metri_ma = prep_li['df_metri_ma']
 
     #------------------------------
     # put data-dependent values into ss
@@ -128,7 +129,6 @@ for key in list(st.session_state.keys()):
         st.session_state[key] = st.session_state[key]
 
 # debug
-# st.write(ss.df_metri_merged)
 # st.write(ss.df_trace_bl)
 
 #------------------------------
