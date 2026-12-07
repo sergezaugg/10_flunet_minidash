@@ -8,6 +8,7 @@ import streamlit as st
 import plotly.express as px
 import pandas as pd
 from config import cc
+import random
 from plotly.subplots import make_subplots
 
 
@@ -122,5 +123,70 @@ def make_geo_map(df, var, colormap, height, range_color, legend_title, proj = "m
     fig.update_yaxes(fixedrange=True)
 
     return fig
+
+@st.cache_data()
+def make_facet_line_plot(df, outcome, height):
+    """ 
+    aaa 
+    """
+    # labels used in widgets and plots 
+    label_dict = {
+        "INF_ALL":    "Flu detections [count]",
+        "POSITIVITY": "Flu positivity [%]"}
+    # handle labels of multiple y variable
+    y_label = label_dict[outcome]
+
+    fig = px.line(
+        df,
+        x = "ISO_WEEKSTARTDATE",
+        y = outcome,
+        color = "ORIGIN_SOURCE",
+        height= height,
+        markers=True,
+        labels={
+            "ISO_WEEKSTARTDATE": "Date",
+            outcome: y_label,
+        },
+    )
+    fig.update_traces(marker=dict(size=5))   
+    fig.update_layout(
+        showlegend=True,
+        margin=dict(l=60, r=150, t=15, b=1),
+        legend=dict(title=None, bordercolor="white", borderwidth=1,)
+        )
+    fig.update_xaxes(
+        showline = True, 
+        linewidth=1.8, 
+        mirror=True, 
+        showticklabels=True, 
+        ticks="inside",
+        title_font=dict(size=14),
+        title=None
+        )
+    fig.update_yaxes(
+        matches=None, 
+        showline = True, linewidth=1.8, mirror=True,
+        title_font=dict(size=16),
+        range=[0.0, None] ,
+    )
+    if outcome == "POSITIVITY":
+        fig.update_yaxes(range=[0.0, 100.0]) 
+    return(fig) 
+
+@st.fragment()
+def plot_trace_fragm(df, ss, source , height):
+    start_index = random.randint(0,len(ss.ALL_COUNTRIES)-1)
+    c1,c2 = st.columns([2,17])
+    c1.write("")
+    c1.write("")
+    sel_country = c1.selectbox("Select a Country", options=sorted(ss.ALL_COUNTRIES), placeholder="...", index = start_index, key="k_who_06")
+    if source != "COMBINED":
+        df = df[df["ORIGIN_SOURCE"] == source]    
+    df_plot = df[df["COUNTRY"] == sel_country] 
+    fig = make_facet_line_plot(df_plot, "INF_ALL", height = height)
+    c2.plotly_chart(fig, width='stretch', config={"displayModeBar": False})
+    c1.write("")
+    c1.caption("Tip: plot is zoomable")
+
 
 

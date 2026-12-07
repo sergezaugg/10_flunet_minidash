@@ -5,7 +5,7 @@ certifi==2026.11.20
 charset-normalizer==3.5.3
 click==8.5.1
 colorama==0.4.6
-flunet_preproc @ git+https://github.com/sergezaugg/10_flunet_preprocessing.git@ae3c91edd98de048ac6a64c754d213408099bae2
+flunet_preproc @ git+https://github.com/sergezaugg/10_flunet_preprocessing.git@v1.0.5
 h11==0.16.0
 httptools==0.9.0
 idna==3.20
@@ -33,7 +33,7 @@ referencing==0.37.0
 requests==2.34.2
 rpds-py==2026.9.1
 starlette==1.10.0
-streamlit==1.64.0
+streamlit==1.67.0
 toml==0.10.2
 typing_extensions==4.16.0
 tzdata==2026.6

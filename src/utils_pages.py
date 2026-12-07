@@ -65,36 +65,34 @@ def rm_if_stat_na_per_source(df_dat00, df_dat01, df_dat02, df_dat03, xvar):
 
 
 @st.cache_data()
-def prep_fo_map(df_metri):
+def prep_fo_map(df_metri, selector_var, outcome_var):
     df_dat00 = df_metri[df_metri["ORIGIN_SOURCE"] == "SENTINEL"]
     df_dat01 = df_metri[df_metri["ORIGIN_SOURCE"] == "NONSENTINEL"]
     df_dat02 = df_metri[df_metri["ORIGIN_SOURCE"] == "NOTDEFINED"]
-    df_dat03 = df_metri[df_metri["rel_burden_is_max"] == True]
+    df_dat03 = df_metri[df_metri[selector_var] == True]
     # filter only data with a actual stats value 
-    df_dat00, df_dat01, df_dat02, df_dat03, dat_info = rm_if_stat_na_per_source(df_dat00, df_dat01, df_dat02, df_dat03, "REL_BURDEN")
+    df_dat00, df_dat01, df_dat02, df_dat03, dat_info = rm_if_stat_na_per_source(df_dat00, df_dat01, df_dat02, df_dat03, outcome_var)
     # perp more 
     out_li = { 
-    "SENTINEL" : prepre_for_pages_10_13(df_dat00, xvar = "REL_BURDEN"),
-    "NONSENTINEL" : prepre_for_pages_10_13(df_dat01, xvar = "REL_BURDEN"),
-    "NOTDEFINED" : prepre_for_pages_10_13(df_dat02, xvar = "REL_BURDEN"),
-    "COMBINED" : prepre_for_pages_10_13(df_dat03, xvar = "REL_BURDEN"),
+    "SENTINEL" : prepre_for_pages_10_13(df_dat00, xvar = outcome_var),
+    "NONSENTINEL" : prepre_for_pages_10_13(df_dat01, xvar = outcome_var),
+    "NOTDEFINED" : prepre_for_pages_10_13(df_dat02, xvar = outcome_var),
+    "COMBINED" : prepre_for_pages_10_13(df_dat03, xvar = outcome_var),
     }
     return(out_li)
 
 
 @st.cache_data()
-def prep_for_metric_boxes(df_in, df_traces, sel_data_source, outcome):
+def prep_for_metric_boxes(df_in, df_traces, sel_data_source, selector_var, outcome):
     # spec for COMBINED
     if sel_data_source == "COMBINED":
-        df_metri = df_in[df_in["perc_change_is_max"] == True]
+        df_metri = df_in[df_in[selector_var] == True]
         # get correct traces via the merge-mask trick
         df_mask = df_metri[['COUNTRY','ORIGIN_SOURCE']]
         df_trace = df_mask.merge(df_traces, on=['COUNTRY','ORIGIN_SOURCE'], how="left")
     else :
         df_metri = filter_a_data_source(df_in, sel_data_source) 
         df_trace = filter_a_data_source(df_traces, sel_data_source) 
-    # quick fix - supress stats if N was too small
-    df_metri.loc[df_metri["N_VALID"] < 3, outcome] = pd.NA
     # needed to sort an rm NAs 
     df_metri = select_top_n_highest_slope(df_metri, n=99999, sorting_var = outcome) 
     #

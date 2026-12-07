@@ -17,3 +17,7 @@ with c1:
                 del ss["df_data"]
                 download_flunet_data.clear()
                 st.rerun()
+
+
+ss.param_li
+

@@ -3,6 +3,7 @@
 # Description : Main streamlit entry point
 # run locally : streamlit run stmain.py
 # pip install --upgrade git+https://github.com/sergezaugg/10_flunet_preprocessing.git@main
+# pip install --upgrade "git+https://github.com/sergezaugg/10_flunet_preprocessing.git@v1.0.4"
 #--------------------
 
 import pandas as pd
@@ -24,7 +25,7 @@ css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
 # beta info top-left, v & (c) info bottom-left, logo
 st.html("""<div class="beta-info">BETA</div>""")
-st.html("""<div class="app-label">v1.0.4-β<br>© 2026 Serge Zaugg</div>""")
+st.html("""<div class="app-label">v1.1.0-β<br>© 2026 Serge Zaugg</div>""")
 st.markdown("""<div class="app-title">Global Influenza Monitor</div>""", unsafe_allow_html=True)
 st.logo(image='pics/z_logo_lavender.png', size="large", link="https://github.com/sergezaugg")
 pd.set_option('display.max_rows', 500)
@@ -38,18 +39,22 @@ if "df_data" not in ss:
     param_li = {
         # (1) advanced pre-processing (slope / percent change)
         "time_range_trace_ma" : 40, # 15
-        "time_range_stats_ma" : 6, 
+        "time_range_stats_ma" : 6 ,#  6, 
+        "ma_n_min" : 3 ,# 3, # min n to compute slope 
         "ma_bin_size" : 3, # 4
         "ma_degree" : 1,
         # (2) advanced pre-processing (burden / above Baseline)
         "time_range_basli_bl" : 52*4,
         "time_range_trace_bl" : 40,
         "time_range_stats_bl" : 6,
+        "bl_n_min" : 3, # min n to compute burden 
         "quantile_val" : 0.50, # 0.65 # originally 0.65
         "mad_factor" : 0.5,
         "tol_thld" : 10, # 10
         "na_thld" : 0.40, # tolerance for prop NAs 
     }
+
+    ss.param_li = param_li
 
     #------------------------------
     # initialize session state (constant values)
@@ -76,13 +81,14 @@ if "df_data" not in ss:
     # download and pre-process (do once)
     df_dat, ss.ts_download, ss.sha256_download, ss.dl_status = download_flunet_data(FLUNET_DATA_URL = FLUNET_DATA_URL)
     ss.ts_today = ss.ts_download
+    ss.df_dat = df_dat
     prep_li = prepare_flunet_data(df_dat, par = param_li, ts_today = ss.ts_download)
-    # prep_li.keys()
     
     # ----------------------------------
     # initialize data dependent objects in ss
+
     ss.df_data = prep_li['df_data']
-    ss.df_latest_data = prep_li['df_latest_data']
+
     # (1) advanced pre-processing (Slope)
     ss.df_trace_ma = prep_li['df_trace_ma']
     ss.trace_x_range_ma = prep_li['trace_x_range_ma']
@@ -91,7 +97,8 @@ if "df_data" not in ss:
     ss.trace_x_range_bl = prep_li['trace_x_range_bl']
     ss.stats_x_range_bl = prep_li['stats_x_range_bl']
     # (3) combine bl and slope summaries
-    ss.df_metri_merged = prep_li['df_metri_merged']
+    ss.df_metri_bl = prep_li['df_metri_bl']
+    ss.df_metri_ma = prep_li['df_metri_ma']
 
     #------------------------------
     # put data-dependent values into ss
@@ -123,7 +130,6 @@ for key in list(st.session_state.keys()):
         st.session_state[key] = st.session_state[key]
 
 # debug
-# st.write(ss.df_metri_merged)
 # st.write(ss.df_trace_bl)
 
 #------------------------------
@@ -150,7 +156,7 @@ p10 = st.Page("pages/page_info.py", title="About", visibility="visible")
 p11 = st.Page("pages/page_disclaimer.py", title="Disclaimer", visibility="visible")
 p12 = st.Page("pages/page_refresh.py", title="Maintenance", visibility="visible")
 
-pg = st.navigation([p05, p10, p11, p12,], position="sidebar")
+pg = st.navigation([p05, p10, p11, p12], position="sidebar")
 
 pg.run()
 
