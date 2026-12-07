@@ -23,26 +23,33 @@ with st.sidebar:
     li_colormaps = ["Viridis", "Plasma", "Bluered", "Balance", "Reds"]
     sel_colormap = st.selectbox("Colormap Age", options = li_colormaps, index=0, key="k_p13_03a", placeholder="select ...")
    
-
 # prepare BURDEN
 df_metri_bl = ss.df_metri_merged
-# quick fix - supress stats if N was too small
-df_metri_bl.loc[df_metri_bl["N_VALID"] < 3, "REL_BURDEN"] = pd.NA
 out_li_bl = prep_fo_map(df_metri_bl)
 df_dat_map_bl = out_li_bl[sel_source]
 
-
 # prepare TREND
 df_metri_ma = ss.df_metri_merged
-# quick fix - supress stats if N was too small
-df_metri_ma.loc[df_metri_ma["N_VALID"] < 3, "N_ABOVE_BASELINE"] = pd.NA
 out_li_ma = prep_fo_map(df_metri_ma)
 df_dat_map_ma = out_li_ma[sel_source]
+
+
+# basic count summaries 
+n_all_countries = ss.df_dat['COUNTRY_CODE'].unique().shape[0]   
+n_burde_avail = out_li_bl["COMBINED"][['COUNTRY', 'REL_BURDEN']].drop_duplicates(subset=["COUNTRY"], keep="first").shape[0]
+n_trend_avail = out_li_ma["COMBINED"][['COUNTRY', 'PERC_CHANGE']].drop_duplicates(subset=["COUNTRY"], keep="first").shape[0]
 
 
 # prepare metric boxes 
 df_metri_ma, df_trace_ma = prep_for_metric_boxes(ss.df_metri_merged, ss.df_trace_ma, sel_source, outcome = 'PERC_CHANGE')
 df_metri_bl, df_trace_bl = prep_for_metric_boxes(ss.df_metri_merged, ss.df_trace_bl, sel_source, outcome = 'REL_BURDEN')
+
+# st.write(ss.df_metri_merged.shape)
+# st.write(ss.df_metri_merged)
+# st.write(out_li_ma["COMBINED"][['COUNTRY', 'REL_BURDEN']])
+# st.write(ss.df_metri_merged.shape)
+
+
 
 
 
@@ -99,15 +106,18 @@ with cont02:
 # quick overview of stale and fresh data 
 with cont01:
     st.caption("")
-    x1, x2 = st.columns([1,1])
-    with x1:
-        st.text("Countries with ...")
-        st.markdown(f"<p style='color: #EDE9FE; font-size:1.80rem; font-weight:600;'>N = {int(0)}</p>",
+    grid = st.grid(columns=2, min_column_width = 30, gap="xxsmall", vertical_alignment = "center")
+
+    # with grid.cell():
+    grid.caption("Countries total")
+    grid.markdown(f"<p style='color: #EDE9FE; font-size:1.6rem; font-weight:600;'>N = {int(0)}</p>",
+        unsafe_allow_html=True)
+    grid.caption("Where recent burden can be derived")
+    grid.markdown(f"<p style='color: #EDE9FE; font-size:1.6rem; font-weight:600;'>N = {int(0)}</p>",
             unsafe_allow_html=True)
-    with x2:
-        st.text("Countries with ...")
-        st.markdown(f"<p style='color: #EDE9FE; font-size:1.80rem; font-weight:600;'>N = {int(0)}</p>",
-                unsafe_allow_html=True)
+    grid.caption("Where recent trend can be derived")
+    grid.markdown(f"<p style='color: #EDE9FE; font-size:1.6rem; font-weight:600;'>N = {int(0)}</p>",
+            unsafe_allow_html=True)
 
 
 

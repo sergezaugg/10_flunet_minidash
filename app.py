@@ -39,8 +39,8 @@ if "df_data" not in ss:
     param_li = {
         # (1) advanced pre-processing (slope / percent change)
         "time_range_trace_ma" : 40, # 15
-        "time_range_stats_ma" : 6, 
-        "ma_n_min" : 3, # min n to compute slope 
+        "time_range_stats_ma" : 2 ,#  6, 
+        "ma_n_min" : 2 ,# 3, # min n to compute slope 
         "ma_bin_size" : 3, # 4
         "ma_degree" : 1,
         # (2) advanced pre-processing (burden / above Baseline)
@@ -79,13 +79,15 @@ if "df_data" not in ss:
     # download and pre-process (do once)
     df_dat, ss.ts_download, ss.sha256_download, ss.dl_status = download_flunet_data(FLUNET_DATA_URL = FLUNET_DATA_URL)
     ss.ts_today = ss.ts_download
+    ss.df_dat = df_dat
     prep_li = prepare_flunet_data(df_dat, par = param_li, ts_today = ss.ts_download)
     # prep_li.keys()
     
     # ----------------------------------
     # initialize data dependent objects in ss
+
     ss.df_data = prep_li['df_data']
-    ss.df_latest_data = prep_li['df_latest_data']
+
     # (1) advanced pre-processing (Slope)
     ss.df_trace_ma = prep_li['df_trace_ma']
     ss.trace_x_range_ma = prep_li['trace_x_range_ma']
