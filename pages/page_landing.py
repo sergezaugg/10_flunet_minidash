@@ -41,7 +41,7 @@ df_metri_bl, df_trace_bl = prep_for_metric_boxes(ss.df_metri_bl, ss.df_trace_bl,
 
 #-------------------------------------------------
 # setup page layout 
-c00, c01, c02 = st.columns([6,4,8], border=False)
+c00, c01, c02 = st.columns([4,4,8], border=False)
 c10, c11      = st.columns([9,9], border=False)
 c20, c21      = st.columns([9,9], border=False)
 
@@ -76,7 +76,8 @@ fig_geo_ma = make_geo_map(df_dat_map_ma, "PERC_CHANGE", sel_colormap, height = 2
 # display in pre-organized containers
        
 with cont00:
-    st.caption("Data availability map coming here")
+    st.write(ss.param_li)
+    
 
 with cont10:
     st.plotly_chart(fig_geo_bl, width='stretch', config={"scrollZoom": True, "displayModeBar": True,}, key = "k_geo_bl01")
