@@ -76,7 +76,12 @@ fig_geo_ma = make_geo_map(df_dat_map_ma, "PERC_CHANGE", sel_colormap, height = 2
 # display in pre-organized containers
        
 with cont00:
-    st.write(ss.param_li)
+    st.caption("")
+    st.caption("Trend N weeks look-back: " + str(ss.param_li["time_range_stats_ma"]))
+    st.caption("Trend req weeks with data: " + str(ss.param_li["ma_n_min"]))
+    st.caption("Burden N weeks look-back: " + str(ss.param_li["time_range_stats_bl"]))
+    st.caption("Burden req weeks with data: " + str(ss.param_li["bl_n_min"]))
+
     
 
 with cont10:
