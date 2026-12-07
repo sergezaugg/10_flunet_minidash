@@ -34,7 +34,6 @@ n_all_countries = ss.df_dat['COUNTRY_CODE'].unique().shape[0]
 n_burde_avail = df_dat_map_bl[['COUNTRY', 'REL_BURDEN']].drop_duplicates(subset=["COUNTRY"], keep="first").shape[0]
 n_trend_avail = df_dat_map_ma[['COUNTRY', 'PERC_CHANGE']].drop_duplicates(subset=["COUNTRY"], keep="first").shape[0]
 
-
 # prepare metric boxes 
 df_metri_ma, df_trace_ma = prep_for_metric_boxes(ss.df_metri_ma, ss.df_trace_ma, sel_source, selector_var = "perc_change_is_max", outcome = 'PERC_CHANGE')
 df_metri_bl, df_trace_bl = prep_for_metric_boxes(ss.df_metri_bl, ss.df_trace_bl, sel_source, selector_var = "rel_burden_is_max",  outcome = 'REL_BURDEN')
@@ -55,8 +54,6 @@ cont20 = c20.container(border=True, height = 250, key = "cont20")
 cont21 = c21.container(border=True, height = 250, key = "cont21")
 
 
-
-
 #----------------------------------------------
 # render plots
 
@@ -65,7 +62,6 @@ fig_geo_bl = make_geo_map(df_dat_map_bl, "REL_BURDEN", sel_colormap, height = 21
 
 fig_geo_ma = make_geo_map(df_dat_map_ma, "PERC_CHANGE", sel_colormap, height = 215, range_color = [-55,55], 
     proj = "mollweide", legend_title = "Trend (Percent change)") 
-
 
 
 #----------------------------------------------
@@ -78,10 +74,7 @@ with cont11:
     st.plotly_chart(fig_geo_ma, width='stretch', config={"scrollZoom": True, "displayModeBar": True,}, key = "k_geo_ma01")
 
 with cont02:
-    plot_trace_fragm(df = ss.df_data, ss = ss, height = 200)   
-
-
-
+    plot_trace_fragm(df = ss.df_data, source = sel_source, ss = ss, height = 200)   
 
 
 
@@ -102,10 +95,10 @@ with cont01:
     grid.caption("Countries total")
     grid.markdown(f"<p style='color: #EDE9FE; font-size:1.3rem; font-weight:600;'>N = {int(n_all_countries)}</p>",
         unsafe_allow_html=True)
-    grid.caption("Where recent burden can be derived")
+    grid.caption("Rel. Burden can be derived")
     grid.markdown(f"<p style='color: #EDE9FE; font-size:1.3rem; font-weight:600;'>N = {int(n_burde_avail)}</p>",
         unsafe_allow_html=True)
-    grid.caption("Where recent trend can be derived")
+    grid.caption("Perc. Change can be derived")
     grid.markdown(f"<p style='color: #EDE9FE; font-size:1.3rem; font-weight:600;'>N = {int(n_trend_avail)}</p>",
          unsafe_allow_html=True)
 

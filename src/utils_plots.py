@@ -8,6 +8,7 @@ import streamlit as st
 import plotly.express as px
 import pandas as pd
 from config import cc
+import random
 from plotly.subplots import make_subplots
 
 
@@ -123,10 +124,6 @@ def make_geo_map(df, var, colormap, height, range_color, legend_title, proj = "m
 
     return fig
 
-
-
-
-
 @st.cache_data()
 def make_facet_line_plot(df, outcome, height):
     """ 
@@ -154,7 +151,7 @@ def make_facet_line_plot(df, outcome, height):
     fig.update_traces(marker=dict(size=5))   
     fig.update_layout(
         showlegend=True,
-        margin=dict(l=60, r=150, t=15, b=5),
+        margin=dict(l=60, r=150, t=15, b=1),
         legend=dict(title=None, bordercolor="white", borderwidth=1,)
         )
     fig.update_xaxes(
@@ -176,19 +173,19 @@ def make_facet_line_plot(df, outcome, height):
         fig.update_yaxes(range=[0.0, 100.0]) 
     return(fig) 
 
-
-import random
-
 @st.fragment()
-def plot_trace_fragm(df, ss, height):
+def plot_trace_fragm(df, ss, source , height):
     start_index = random.randint(0,len(ss.ALL_COUNTRIES)-1)
     c1,c2 = st.columns([2,17])
     c1.write("")
     c1.write("")
     sel_country = c1.selectbox("Select a Country", options=sorted(ss.ALL_COUNTRIES), placeholder="...", index = start_index, key="k_who_06")
-    df_plot = df[df["COUNTRY"] == sel_country]   
+    if source != "COMBINED":
+        df = df[df["ORIGIN_SOURCE"] == source]    
+    df_plot = df[df["COUNTRY"] == sel_country] 
     fig = make_facet_line_plot(df_plot, "INF_ALL", height = height)
     c2.plotly_chart(fig, width='stretch', config={"displayModeBar": False})
+    c1.write("")
     c1.caption("Tip: plot is zoomable")
 
 

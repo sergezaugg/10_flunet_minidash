@@ -25,7 +25,7 @@ css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
 # beta info top-left, v & (c) info bottom-left, logo
 st.html("""<div class="beta-info">BETA</div>""")
-st.html("""<div class="app-label">v1.0.4-β<br>© 2026 Serge Zaugg</div>""")
+st.html("""<div class="app-label">v1.1.0-β<br>© 2026 Serge Zaugg</div>""")
 st.markdown("""<div class="app-title">Global Influenza Monitor</div>""", unsafe_allow_html=True)
 st.logo(image='pics/z_logo_lavender.png', size="large", link="https://github.com/sergezaugg")
 pd.set_option('display.max_rows', 500)
@@ -83,7 +83,6 @@ if "df_data" not in ss:
     ss.ts_today = ss.ts_download
     ss.df_dat = df_dat
     prep_li = prepare_flunet_data(df_dat, par = param_li, ts_today = ss.ts_download)
-    # prep_li.keys()
     
     # ----------------------------------
     # initialize data dependent objects in ss
@@ -119,9 +118,6 @@ if "df_data" not in ss:
         ss.ITZ_levels       = ss.df_data["ITZ"].unique().tolist()
     if "ALL_COUNTRIES" not in ss:
         ss.ALL_COUNTRIES    = ss.df_data['COUNTRY'].unique()
-
-    # if "all_countries" not in ss:
-    #     ss.all_countries    = ss.df_data['COUNTRY'].unique()
 
     #------------------------------
     # set widget defaults here if really needed here!
