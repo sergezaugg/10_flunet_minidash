@@ -11,8 +11,8 @@
     position: relative;
 }
 
-.st-key-cont00::before { content: "Data Age - Map"; }
-.st-key-cont01::before { content: "Data Age - Overview"; }
+.st-key-cont00::before { content: "Recent Data Availability - Map"; }
+.st-key-cont01::before { content: "Recent Data Availability - Overview"; }
 .st-key-cont02::before { content: "Explore data per-country"; }
 .st-key-cont10::before { content: "Relative Burden - Map"; }
 .st-key-cont11::before { content: "Percent Change - Map"; }

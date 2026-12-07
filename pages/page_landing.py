@@ -40,24 +40,6 @@ out_li_ma = prep_fo_map(df_metri_ma)
 df_dat_map_ma = out_li_ma[sel_source]
 
 
-# prepare AGE 
-dft = ss.df_latest_data
-# get series with most recent data (with min of days_since)
-df_dat_map_age = dft.loc[dft.dropna(subset=["days_since"]).groupby("COUNTRY")["days_since"].idxmin()]
-# make plot 
-# handle data age metrics 
-# load data to local page 
-df_lat = ss.df_latest_data.copy()
-# set initial row order
-df_lat = df_lat.sort_values("days_since", ascending = True)
-# # prepare overview 
-df_lat["stale_data"] = np.where(df_lat["days_since"] > ss.nw_global*7, "Stale", "Fresh",)
-# get overview counts
-n_countries_all = df_lat.loc[ :,["COUNTRY"]].drop_duplicates().shape[0]
-n_countries_remain = df_lat.loc[df_lat["stale_data"] == "Fresh"  , ["COUNTRY", "stale_data"]].drop_duplicates().shape[0]
-n_countries_stale  = n_countries_all - n_countries_remain
-
-
 # prepare metric boxes 
 df_metri_ma, df_trace_ma = prep_for_metric_boxes(ss.df_metri_merged, ss.df_trace_ma, sel_source, outcome = 'PERC_CHANGE')
 df_metri_bl, df_trace_bl = prep_for_metric_boxes(ss.df_metri_merged, ss.df_trace_bl, sel_source, outcome = 'REL_BURDEN')
@@ -87,8 +69,8 @@ cont21 = c21.container(border=True, height = 250, key = "cont21")
 #----------------------------------------------
 # render plots
 
-fig_geo_age = make_geo_map(df_dat_map_age, "days_since", "Greys", height = 205, range_color = [0, 20+ss.nw_global*7],
-    proj = None,  legend_title = "Data age [Days]" )
+# fig_geo_age = make_geo_map(df_dat_map_age, "days_since", "Greys", height = 205, range_color = [0, 20+ss.nw_global*7],
+#     proj = None,  legend_title = "Data age [Days]" )
 
 fig_geo_bl = make_geo_map(df_dat_map_bl, "REL_BURDEN", sel_colormap, height = 215, range_color = [0.0, 2.0], 
     proj = "mollweide", legend_title = "Relative Burden") 
@@ -102,7 +84,7 @@ fig_geo_ma = make_geo_map(df_dat_map_ma, "PERC_CHANGE", sel_colormap, height = 2
 # display in pre-organized containers
        
 with cont00:
-    st.plotly_chart(fig_geo_age, width='stretch', config={"scrollZoom": True, "displayModeBar": True,}, key = "k_geo_age01")
+    st.caption("Data availability map coming here")
 
 with cont10:
     st.plotly_chart(fig_geo_bl, width='stretch', config={"scrollZoom": True, "displayModeBar": True,}, key = "k_geo_bl01")
@@ -119,12 +101,12 @@ with cont01:
     st.caption("")
     x1, x2 = st.columns([1,1])
     with x1:
-        st.text("Countries with +1 one fresh series")
-        st.markdown(f"<p style='color: #EDE9FE; font-size:1.80rem; font-weight:600;'>N = {int(n_countries_remain)}</p>",
+        st.text("Countries with ...")
+        st.markdown(f"<p style='color: #EDE9FE; font-size:1.80rem; font-weight:600;'>N = {int(0)}</p>",
             unsafe_allow_html=True)
     with x2:
-        st.text("Countries with all series stale")
-        st.markdown(f"<p style='color: #EDE9FE; font-size:1.80rem; font-weight:600;'>N = {int(n_countries_stale)}</p>",
+        st.text("Countries with ...")
+        st.markdown(f"<p style='color: #EDE9FE; font-size:1.80rem; font-weight:600;'>N = {int(0)}</p>",
                 unsafe_allow_html=True)
 
 
