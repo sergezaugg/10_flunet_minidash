@@ -87,12 +87,19 @@ if "df_data" not in ss:
 
     # ------------------------------
     # download and pre-process (do once)
-    df_dat, ss.ts_download, ss.sha256_download, ss.dl_status = download_flunet_data(
-        FLUNET_DATA_URL=FLUNET_DATA_URL
-    )
-    ss.ts_today = ss.ts_download
-    ss.df_dat = df_dat
-    prep_li = prepare_flunet_data(df_dat, par=param_li, ts_today=ss.ts_download)
+    df_dat, ts_download, sha256_download, dl_status = download_flunet_data(FLUNET_DATA_URL=FLUNET_DATA_URL)
+    prep_li = prepare_flunet_data(df_dat, param_li, ts_download, sha256_download , dl_status)
+
+    # prep_li.keys()
+    ss.ts_today        = prep_li["ts_download"]
+    ss.ts_download     = prep_li["ts_download"]
+    ss.sha256_download = prep_li["sha256_download"]
+    ss.dl_status       = prep_li["dl_status"]
+
+    # quick fix 
+    # prep_li["df_data"].shape
+    prep_li["df_data"] = prep_li["df_data"].dropna(subset=["COUNTRY"]) # .copy()
+    # prep_li["df_data"].shape
 
     # ----------------------------------
     # initialize data dependent objects in ss
