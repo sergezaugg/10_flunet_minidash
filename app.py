@@ -50,17 +50,11 @@ pd.set_option("display.max_rows", 500)
 # Cache of download_flunet_data() cleared on 'refresh', triggering re-run of data prep
 if "df_data" not in ss:
 
-    config_file = os.getenv("PARAM_CONFIG", "config/params.json")
-
-    with open(config_file, encoding="utf-8") as f:
-        param_li = json.load(f)
-
-    ss.param_li = param_li
-
-    # ------------------------------
-
     # classic streamlit deploy : download and pre-process 
     if DEPLOY_MODE == "streamlit":
+        config_file = os.getenv("PARAM_CONFIG", "config/params.json")
+        with open(config_file, encoding="utf-8") as f:
+            param_li = json.load(f)
         df_dat_tmp, ts_download_tmp, sha256_download_tmp, dl_status_tmp = download_flunet_data(FLUNET_DATA_URL=FLUNET_DATA_URL)
         prep_li = prepare_flunet_data(df_dat_tmp, param_li, ts_download_tmp, sha256_download_tmp, dl_status_tmp)
     # Docker deploy : get prepared data from docker volume
@@ -98,9 +92,8 @@ if "df_data" not in ss:
     # (3) combine bl and slope summaries
     ss.df_metri_bl = prep_li["df_metri_bl"]
     ss.df_metri_ma = prep_li["df_metri_ma"]
-
-    if "ALL_COUNTRIES" not in ss:
-        ss.ALL_COUNTRIES = ss.df_data["COUNTRY"].unique()
+    # if "ALL_COUNTRIES" not in ss:
+    ss.ALL_COUNTRIES = ss.df_data["COUNTRY"].unique()
 
     # ------------------------------
     # set widget defaults here if really needed here!

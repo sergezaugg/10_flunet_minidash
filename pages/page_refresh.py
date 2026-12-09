@@ -12,8 +12,6 @@ DEPLOY_MODE = os.getenv("DEPLOY_MODE", "streamlit")
 
 st.write("DEPLOY_MODE: ", DEPLOY_MODE)
 
-st.write("ss.param_li: ", ss.param_li)
-
 # classic streamlit deploy : download and pre-process 
 if DEPLOY_MODE == "streamlit":
     c1, c2 = st.columns([15, 50])
