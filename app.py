@@ -77,7 +77,7 @@ if "df_data" not in ss:
     ss.dl_status       = prep_li["dl_status"]
 
     # quick fix 
-    prep_li["df_data"] = prep_li["df_data"].dropna(subset=["COUNTRY"]) # .copy()
+    prep_li["df_data"] = prep_li["df_data"].dropna(subset=["COUNTRY"]) 
 
     # ----------------------------------
     # initialize data dependent objects in ss

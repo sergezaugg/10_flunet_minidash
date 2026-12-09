@@ -2,7 +2,7 @@
 
 base = "dark"
 #primaryColor = "#ee2a2a"
-primaryColor = "#C4B5FD"
+primaryColor = "#886bfc"
 backgroundColor = "#000000"
 secondaryBackgroundColor = "#15121D"
 textColor = "#EDE9FE"
