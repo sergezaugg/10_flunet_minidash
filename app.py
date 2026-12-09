@@ -30,7 +30,7 @@ css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
 # beta info top-left, v & (c) info bottom-left, logo
 st.html("""<div class="beta-info">BETA</div>""")
-st.html("""<div class="app-label">v1.1.1-β<br>© 2026 Serge Zaugg</div>""")
+st.html("""<div class="app-label">v1.1.2-β<br>© 2026 Serge Zaugg</div>""")
 st.markdown(
     """<div class="app-title">Global Influenza Monitor</div>""", unsafe_allow_html=True
 )
@@ -87,12 +87,19 @@ if "df_data" not in ss:
 
     # ------------------------------
     # download and pre-process (do once)
-    df_dat, ss.ts_download, ss.sha256_download, ss.dl_status = download_flunet_data(
-        FLUNET_DATA_URL=FLUNET_DATA_URL
-    )
-    ss.ts_today = ss.ts_download
-    ss.df_dat = df_dat
-    prep_li = prepare_flunet_data(df_dat, par=param_li, ts_today=ss.ts_download)
+    df_dat_tmp, ts_download_tmp, sha256_download_tmp, dl_status_tmp = download_flunet_data(FLUNET_DATA_URL=FLUNET_DATA_URL)
+    prep_li = prepare_flunet_data(df_dat_tmp, param_li, ts_download_tmp, sha256_download_tmp, dl_status_tmp)
+
+    # prep_li.keys()
+    ss.ts_today        = prep_li["ts_download"]
+    ss.ts_download     = prep_li["ts_download"]
+    ss.sha256_download = prep_li["sha256_download"]
+    ss.dl_status       = prep_li["dl_status"]
+
+    # quick fix 
+    # prep_li["df_data"].shape
+    prep_li["df_data"] = prep_li["df_data"].dropna(subset=["COUNTRY"]) # .copy()
+    # prep_li["df_data"].shape
 
     # ----------------------------------
     # initialize data dependent objects in ss

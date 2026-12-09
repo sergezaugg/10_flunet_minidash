@@ -52,7 +52,7 @@ out_li_ma = prep_fo_map(
 df_dat_map_ma = out_li_ma[sel_source]
 
 # basic count summaries
-n_all_countries = ss.df_dat["COUNTRY_CODE"].unique().shape[0]
+n_all_countries = -1 
 n_burde_avail = (
     df_dat_map_bl[["COUNTRY", "REL_BURDEN"]]
     .drop_duplicates(subset=["COUNTRY"], keep="first")
