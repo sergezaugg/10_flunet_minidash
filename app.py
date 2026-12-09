@@ -35,7 +35,7 @@ css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
 # beta info top-left, v&deployment & (c) info bottom-left, logo
 st.html("""<div class="beta-info">BETA</div>""")
-st.html(f"""<div class="app-label">v1.2.0-β ◇ depl-{DEPLOY_MODE}<br>© 2026 Serge Zaugg</div>""")
+st.html(f"""<div class="app-label">v1.2.1-β ◇ depl-{DEPLOY_MODE}<br>© 2026 Serge Zaugg</div>""")
 st.markdown(
     """<div class="app-title">Global Influenza Monitor</div>""", unsafe_allow_html=True
 )

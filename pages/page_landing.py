@@ -52,7 +52,7 @@ out_li_ma = prep_fo_map(
 df_dat_map_ma = out_li_ma[sel_source]
 
 # basic count summaries
-n_all_countries = -1 
+n_all_countries = len(ss.ALL_COUNTRIES)  
 n_burde_avail = (
     df_dat_map_bl[["COUNTRY", "REL_BURDEN"]]
     .drop_duplicates(subset=["COUNTRY"], keep="first")
@@ -157,7 +157,7 @@ with cont01:
     )
 
     # with grid.cell():
-    grid.caption("Countries total")
+    grid.caption("Countries/areas total")
     grid.markdown(
         f"<p style='color: #EDE9FE; font-size:1.3rem; font-weight:600;'>N = {int(n_all_countries)}</p>",
         unsafe_allow_html=True,
