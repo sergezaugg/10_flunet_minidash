@@ -2,8 +2,9 @@
 # Author : Serge Zaugg
 # Description : misc stuff
 # --------------------
-
+import os
 import streamlit as st
+
 from streamlit import session_state as ss
 
 from flunet_cached import download_flunet_data
@@ -23,4 +24,6 @@ with c1:
                 st.rerun()
 
 
-ss.param_li
+st.write("DEPLOY_MODE: ", os.getenv("DEPLOY_MODE", "streamlit"))
+
+st.write("ss.param_li: ", ss.param_li)
