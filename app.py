@@ -6,6 +6,7 @@
 
 from pathlib import Path
 import pickle
+import os
 
 import pandas as pd
 import streamlit as st
@@ -87,19 +88,25 @@ if "df_data" not in ss:
     ss.na_thld = param_li["na_thld"]
 
     # ------------------------------
-    # download and pre-process (calssic deploy)
-    df_dat_tmp, ts_download_tmp, sha256_download_tmp, dl_status_tmp = download_flunet_data(FLUNET_DATA_URL=FLUNET_DATA_URL)
-    prep_li = prepare_flunet_data(df_dat_tmp, param_li, ts_download_tmp, sha256_download_tmp, dl_status_tmp)
 
-    # get prepared data (Docker)
-    DATA_DIR = Path("/data")
-    files = sorted(DATA_DIR.glob("flunet_data*.pkl"))
-    if not files:
-        raise FileNotFoundError("No FluNet data files found")
-    latest_file = files[-1]
-    with open(latest_file, "rb") as f:
-        prep_li = pickle.load(f)
+    DEPLOY_MODE = os.getenv("DEPLOY_MODE", "streamlit")
 
+    # classic streamlit deploy : download and pre-process 
+    if DEPLOY_MODE == "streamlit":
+        df_dat_tmp, ts_download_tmp, sha256_download_tmp, dl_status_tmp = download_flunet_data(FLUNET_DATA_URL=FLUNET_DATA_URL)
+        prep_li = prepare_flunet_data(df_dat_tmp, param_li, ts_download_tmp, sha256_download_tmp, dl_status_tmp)
+    # Docker deploy : get prepared data from docker volume
+    elif DEPLOY_MODE == "docker":
+        # DATA_DIR = Path("D:/data")
+        DATA_DIR = Path("/data")
+        files = sorted(DATA_DIR.glob("flunet_data*.pkl"))
+        if not files:
+            raise FileNotFoundError("No FluNet data files found")
+        latest_file = files[-1]
+        with open(latest_file, "rb") as f:
+            prep_li = pickle.load(f)
+    else:
+        raise ValueError(f"Unknown DEPLOY_MODE: {DEPLOY_MODE}")
 
 
 
