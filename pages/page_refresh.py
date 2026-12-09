@@ -1,17 +1,18 @@
 # --------------------
 # Author : Serge Zaugg
-# Description : misc stuff
+# Description : infos for maintainer and devs
 # --------------------
+
 import os
 import streamlit as st
-
 from streamlit import session_state as ss
-
 from flunet_cached import download_flunet_data
 
 DEPLOY_MODE = os.getenv("DEPLOY_MODE", "streamlit")
 
 st.write("DEPLOY_MODE: ", DEPLOY_MODE)
+
+st.write("ss.param_li: ", ss.param_li)
 
 # classic streamlit deploy : download and pre-process 
 if DEPLOY_MODE == "streamlit":
@@ -29,4 +30,3 @@ if DEPLOY_MODE == "streamlit":
                     download_flunet_data.clear()
                     st.rerun()
 
-st.write("ss.param_li: ", ss.param_li)
