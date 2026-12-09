@@ -7,12 +7,13 @@
 from pathlib import Path
 import pickle
 import os
+import json
 
 import pandas as pd
 import streamlit as st
 from streamlit import session_state as ss
 
-from config import FLUNET_DATA_URL
+from config.config import FLUNET_DATA_URL
 from flunet_cached import download_flunet_data, prepare_flunet_data
 
 download_flunet_data = st.cache_data(download_flunet_data)
@@ -48,46 +49,55 @@ pd.set_option("display.max_rows", 500)
 # Functions cached across sessions for the lifetime of the running app.
 # Cache of download_flunet_data() cleared on 'refresh', triggering re-run of data prep
 if "df_data" not in ss:
-    param_li = {
-        # (1) advanced pre-processing (slope / percent change)
-        "time_range_trace_ma": 40,  # 15
-        "time_range_stats_ma": 6,  #  6,
-        "ma_n_min": 3,  # 3, # min n to compute slope
-        "ma_bin_size": 3,  # 4
-        "ma_degree": 1,
-        # (2) advanced pre-processing (burden / above Baseline)
-        "time_range_basli_bl": 52 * 4,
-        "time_range_trace_bl": 40,
-        "time_range_stats_bl": 6,
-        "bl_n_min": 3,  # min n to compute burden
-        "quantile_val": 0.50,  # 0.65 # originally 0.65
-        "mad_factor": 0.5,
-        "tol_thld": 10,  # 10
-        "na_thld": 0.40,  # tolerance for prop NAs
-    }
+
+
+    # param_li = {
+    #     # (1) advanced pre-processing (slope / percent change)
+    #     "time_range_trace_ma": 40,  # 15
+    #     "time_range_stats_ma": 6,  #  6,
+    #     "ma_n_min": 3,  # 3, # min n to compute slope
+    #     "ma_bin_size": 3,  # 4
+    #     "ma_degree": 1,
+    #     # (2) advanced pre-processing (burden / above Baseline)
+    #     "time_range_basli_bl": 52 * 4,
+    #     "time_range_trace_bl": 40,
+    #     "time_range_stats_bl": 6,
+    #     "bl_n_min": 3,  # min n to compute burden
+    #     "quantile_val": 0.50,  # 0.65 # originally 0.65
+    #     "mad_factor": 0.5,
+    #     "tol_thld": 10,  # 10
+    #     "na_thld": 0.40,  # tolerance for prop NAs
+    # }
+
+    config_file = os.getenv("PARAM_CONFIG", "config/params.json")
+
+    with open(config_file, encoding="utf-8") as f:
+        param_li = json.load(f)
+
+
 
     ss.param_li = param_li
 
     # ------------------------------
     # initialize session state (constant values)
-    ss.max_countries_in_plots = 20
-    ss.top_n = 5  # how much to show in 'top' pages
-    ss.nw_global = 6
+    # ss.max_countries_in_plots = 20
+    # ss.top_n = 5  # how much to show in 'top' pages
+    # ss.nw_global = 6
 
     # (1) advanced pre-processing (slope / percent change)
-    ss.nw_ma = param_li["time_range_trace_ma"]
-    ss.nw_slo = param_li["time_range_stats_ma"]
-    ss.ma_bin_size = param_li["ma_bin_size"]
-    ss.ma_degree = param_li["ma_degree"]
+    # ss.nw_ma = param_li["time_range_trace_ma"]
+    # ss.nw_slo = param_li["time_range_stats_ma"]
+    # ss.ma_bin_size = param_li["ma_bin_size"]
+    # ss.ma_degree = param_li["ma_degree"]
 
     # (2) advanced pre-processing (burden / above Baseline)
-    ss.time_range_basli = param_li["time_range_basli_bl"]
-    ss.time_range_trace = param_li["time_range_trace_bl"]
-    ss.time_range_stats = param_li["time_range_stats_bl"]
-    ss.quantile_val = param_li["quantile_val"]
-    ss.mad_factor = param_li["mad_factor"]
-    ss.tol_thld = param_li["tol_thld"]
-    ss.na_thld = param_li["na_thld"]
+    # ss.time_range_basli = param_li["time_range_basli_bl"]
+    # ss.time_range_trace = param_li["time_range_trace_bl"]
+    # ss.time_range_stats = param_li["time_range_stats_bl"]
+    # ss.quantile_val = param_li["quantile_val"]
+    # ss.mad_factor = param_li["mad_factor"]
+    # ss.tol_thld = param_li["tol_thld"]
+    # ss.na_thld = param_li["na_thld"]
 
     # ------------------------------
 
@@ -148,28 +158,28 @@ if "df_data" not in ss:
 
     # ------------------------------
     # put data-dependent values into ss
-    if "ts_latest_data" not in ss:
-        ss.ts_latest_data = ss.df_data["ISO_WEEKSTARTDATE"].max()
-    if "date_range_dt" not in ss:
-        ss.date_range_dt = [
-            ss.df_data["ISO_WEEKSTARTDATE"].min().date(),
-            ss.df_data["ISO_WEEKSTARTDATE"].max().date(),
-        ]
-    if "top3_weeks" not in ss:
-        ss.top3_weeks = (
-            ss.df_data["ISO_WEEKSTARTDATE"]
-            .drop_duplicates()
-            .sort_values(ascending=False)
-            .head(3)
-        )
-    if "delays_days" not in ss:
-        ss.delays_days = ((ss.ts_today - ss.top3_weeks).dt.days).tolist()
-    if "WHOREGION_levels" not in ss:
-        ss.WHOREGION_levels = ss.df_data["WHOREGION"].unique()
-    if "FLUSEASON_levels" not in ss:
-        ss.FLUSEASON_levels = ss.df_data["FLUSEASON"].unique()
-    if "ITZ_levels" not in ss:
-        ss.ITZ_levels = ss.df_data["ITZ"].unique().tolist()
+    # if "ts_latest_data" not in ss:
+    #     ss.ts_latest_data = ss.df_data["ISO_WEEKSTARTDATE"].max()
+    # if "date_range_dt" not in ss:
+    #     ss.date_range_dt = [
+    #         ss.df_data["ISO_WEEKSTARTDATE"].min().date(),
+    #         ss.df_data["ISO_WEEKSTARTDATE"].max().date(),
+    #     ]
+    # if "top3_weeks" not in ss:
+    #     ss.top3_weeks = (
+    #         ss.df_data["ISO_WEEKSTARTDATE"]
+    #         .drop_duplicates()
+    #         .sort_values(ascending=False)
+    #         .head(3)
+    #     )
+    # if "delays_days" not in ss:
+    #     ss.delays_days = ((ss.ts_today - ss.top3_weeks).dt.days).tolist()
+    # if "WHOREGION_levels" not in ss:
+    #     ss.WHOREGION_levels = ss.df_data["WHOREGION"].unique()
+    # if "FLUSEASON_levels" not in ss:
+    #     ss.FLUSEASON_levels = ss.df_data["FLUSEASON"].unique()
+    # if "ITZ_levels" not in ss:
+    #     ss.ITZ_levels = ss.df_data["ITZ"].unique().tolist()
     if "ALL_COUNTRIES" not in ss:
         ss.ALL_COUNTRIES = ss.df_data["COUNTRY"].unique()
 
