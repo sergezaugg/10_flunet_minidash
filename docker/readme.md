@@ -15,8 +15,6 @@ docker build            -t flunet-minidash:v0.0.0 -f docker/v2/Dockerfile .
 ### 2.1 Creates container from image and start
 ```
 # specify a MAINTENANCE_CODE if you want to use the 'maintenance page'
-
-docker run -d -p 50112:8501 --name flunet-minidash -e MAINTENANCE_CODE="your-secret-here" -e DEPLOY_MODE="docker" -v flunet_data:/data  flunet-minidash:v0.0.0
 docker run -d -p 50112:8501 --name flunet-minidash -e DEPLOY_MODE="docker" -v flunet_data:/data  flunet-minidash:v0.0.0
 
 ```
