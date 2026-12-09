@@ -3,10 +3,8 @@
 # Description : misc stuff
 # --------------------
 
-
 # pip install --upgrade git+https://github.com/sergezaugg/10_flunet_preprocessing.git@main
 # pip install --upgrade "git+https://github.com/sergezaugg/10_flunet_preprocessing.git@v1.0.4"
-
 
 # ---------------------------
 # pip install ruff
@@ -16,7 +14,6 @@
 # ruff check . --select F --fix  # Unused imports, undefined variables
 # ruff format --check .
 # ruff format .
-
 
 # just re-format
 # ruff format --check app.py

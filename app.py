@@ -5,6 +5,8 @@
 # --------------------
 
 from pathlib import Path
+import pickle
+import os
 
 import pandas as pd
 import streamlit as st
@@ -15,6 +17,8 @@ from flunet_cached import download_flunet_data, prepare_flunet_data
 
 download_flunet_data = st.cache_data(download_flunet_data)
 prepare_flunet_data = st.cache_data(prepare_flunet_data)
+
+DEPLOY_MODE = os.getenv("DEPLOY_MODE", "streamlit")
 
 # ------------------------------
 # prepare app
@@ -28,9 +32,9 @@ st.set_page_config(
 # load styles
 css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
-# beta info top-left, v & (c) info bottom-left, logo
+# beta info top-left, v&deployment & (c) info bottom-left, logo
 st.html("""<div class="beta-info">BETA</div>""")
-st.html("""<div class="app-label">v1.1.2-β<br>© 2026 Serge Zaugg</div>""")
+st.html(f"""<div class="app-label">v1.2.0-β ◇ depl-{DEPLOY_MODE}<br>© 2026 Serge Zaugg</div>""")
 st.markdown(
     """<div class="app-title">Global Influenza Monitor</div>""", unsafe_allow_html=True
 )
@@ -86,9 +90,34 @@ if "df_data" not in ss:
     ss.na_thld = param_li["na_thld"]
 
     # ------------------------------
-    # download and pre-process (do once)
-    df_dat_tmp, ts_download_tmp, sha256_download_tmp, dl_status_tmp = download_flunet_data(FLUNET_DATA_URL=FLUNET_DATA_URL)
-    prep_li = prepare_flunet_data(df_dat_tmp, param_li, ts_download_tmp, sha256_download_tmp, dl_status_tmp)
+
+
+    # classic streamlit deploy : download and pre-process 
+    if DEPLOY_MODE == "streamlit":
+        df_dat_tmp, ts_download_tmp, sha256_download_tmp, dl_status_tmp = download_flunet_data(FLUNET_DATA_URL=FLUNET_DATA_URL)
+        prep_li = prepare_flunet_data(df_dat_tmp, param_li, ts_download_tmp, sha256_download_tmp, dl_status_tmp)
+    # Docker deploy : get prepared data from docker volume
+    elif DEPLOY_MODE == "docker":
+        # DATA_DIR = Path("D:/data")
+        DATA_DIR = Path("/data")
+        files = sorted(DATA_DIR.glob("flunet_data*.pkl"))
+        if not files:
+            raise FileNotFoundError("No FluNet data files found")
+        latest_file = files[-1]
+        with open(latest_file, "rb") as f:
+            prep_li = pickle.load(f)
+    else:
+        raise ValueError(f"Unknown DEPLOY_MODE: {DEPLOY_MODE}")
+
+
+
+
+
+
+
+
+
+
 
     # prep_li.keys()
     ss.ts_today        = prep_li["ts_download"]
