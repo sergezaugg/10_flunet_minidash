@@ -9,7 +9,7 @@ import numpy as np
 import plotly.express as px
 import streamlit as st
 
-from config import cc
+from config.config import cc
 
 
 @st.cache_data
