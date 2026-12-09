@@ -87,8 +87,8 @@ if "df_data" not in ss:
 
     # ------------------------------
     # download and pre-process (do once)
-    df_dat, ts_download, sha256_download, dl_status = download_flunet_data(FLUNET_DATA_URL=FLUNET_DATA_URL)
-    prep_li = prepare_flunet_data(df_dat, param_li, ts_download, sha256_download , dl_status)
+    df_dat_tmp, ts_download_tmp, sha256_download_tmp, dl_status_tmp = download_flunet_data(FLUNET_DATA_URL=FLUNET_DATA_URL)
+    prep_li = prepare_flunet_data(df_dat_tmp, param_li, ts_download_tmp, sha256_download_tmp, dl_status_tmp)
 
     # prep_li.keys()
     ss.ts_today        = prep_li["ts_download"]
