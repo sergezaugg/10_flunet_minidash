@@ -5,6 +5,7 @@
 # --------------------
 
 from pathlib import Path
+import pickle
 
 import pandas as pd
 import streamlit as st
@@ -30,7 +31,7 @@ css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
 # beta info top-left, v & (c) info bottom-left, logo
 st.html("""<div class="beta-info">BETA</div>""")
-st.html("""<div class="app-label">v1.1.2-β<br>© 2026 Serge Zaugg</div>""")
+st.html("""<div class="app-label">v1.1.2-dockertest-β<br>© 2026 Serge Zaugg</div>""")
 st.markdown(
     """<div class="app-title">Global Influenza Monitor</div>""", unsafe_allow_html=True
 )
@@ -86,9 +87,29 @@ if "df_data" not in ss:
     ss.na_thld = param_li["na_thld"]
 
     # ------------------------------
-    # download and pre-process (do once)
+    # download and pre-process (calssic deploy)
     df_dat_tmp, ts_download_tmp, sha256_download_tmp, dl_status_tmp = download_flunet_data(FLUNET_DATA_URL=FLUNET_DATA_URL)
     prep_li = prepare_flunet_data(df_dat_tmp, param_li, ts_download_tmp, sha256_download_tmp, dl_status_tmp)
+
+    # get prepared data (Docker)
+    DATA_DIR = Path("/data")
+    files = sorted(DATA_DIR.glob("flunet_data*.pkl"))
+    if not files:
+        raise FileNotFoundError("No FluNet data files found")
+    latest_file = files[-1]
+    with open(latest_file, "rb") as f:
+        prep_li = pickle.load(f)
+
+
+
+
+
+
+
+
+
+
+
 
     # prep_li.keys()
     ss.ts_today        = prep_li["ts_download"]

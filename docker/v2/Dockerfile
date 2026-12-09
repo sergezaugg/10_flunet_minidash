@@ -8,6 +8,11 @@ FROM python:3.12-slim
 # Set working directory
 WORKDIR /app
 
+# Install Git
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+    
 # Set environment variables
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

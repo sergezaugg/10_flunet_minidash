@@ -6,8 +6,8 @@
 
 ## 1. Build image 
 ```
-docker build --no-cache -t inf-dis-ch:v0.0.0 -f docker/v2/Dockerfile .
-docker build            -t inf-dis-ch:v0.0.0 -f docker/v2/Dockerfile .
+docker build --no-cache -t flunet-minidash:v0.0.0 -f docker/v2/Dockerfile .
+docker build            -t flunet-minidash:v0.0.0 -f docker/v2/Dockerfile .
 ```
 
 ## 2. Usage 
@@ -15,28 +15,25 @@ docker build            -t inf-dis-ch:v0.0.0 -f docker/v2/Dockerfile .
 ### 2.1 Creates container from image and start
 ```
 # specify a MAINTENANCE_CODE if you want to use the 'maintenance page'
-docker run -d -p 50112:8501 --name infdis-ch-cont -e MAINTENANCE_CODE="your-secret-here"   inf-dis-ch:v0.0.0
-
-# specify API_BASE_URL (facultative - only if url would change)
-docker run -d -p 50113:8501 --name infdis-ch-cont -e MAINTENANCE_CODE="your-secret-here" -e API_BASE_URL="https://api.idd.bag.admin.ch/api/v1"    inf-dis-ch:v0.0.0
+docker run -d -p 50112:8501 --name flunet-minidash-cont -e MAINTENANCE_CODE="your-secret-here"   flunet-minidash:v0.0.0
 ```
 ### 2.2 Local check/usage in browser 
 http://localhost:50111  
 
 ### 2.3 Stop container
 ```
-docker stop infdis-ch-cont
+docker stop flunet-minidash-cont
 ```
 
 ## 3. Clean-up
 
 ### 3.1 Remove container
 ```
-docker rm -f infdis-ch-cont
+docker rm -f flunet-minidash-cont
 ```
 
 ### 3.2 Erase image
 ```
-docker rmi inf-dis-ch:v0.0.0
+docker rmi flunet-minidash:v0.0.0
 ```
 
