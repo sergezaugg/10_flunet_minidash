@@ -12,29 +12,20 @@ docker build            -t flunet-minidash:v0.0.0 -f docker/v2/Dockerfile .
 
 ## 2. Usage 
 
-### 2.1 Creates container from image and start
+### 2.1 start as a standalone container
 ```
-# specify a MAINTENANCE_CODE if you want to use the 'maintenance page'
-docker run -d -p 50112:8501 --name flunet-minidash -e DEPLOY_MODE="docker" -v flunet_data:/data  flunet-minidash:v0.0.0
-
-```
-### 2.2 Local check/usage in browser 
-http://localhost:50111  
-
-### 2.3 Stop container
-```
-docker stop flunet-minidash
+docker run -d -p 50112:8501 -e DEPLOY_MODE="direct" -e CODE="123" flunet-minidash:v0.0.0
+# -e CODE : facultative for access to refresh button
 ```
 
-## 3. Clean-up
+http://localhost:50112  
 
-### 3.1 Remove container
-```
-docker rm -f flunet-minidash
-```
 
-### 3.2 Erase image
+### 2.2 start container fed by [dedicated data service](https://github.com/sergezaugg/10_flunet_data_service) 
 ```
-docker rmi flunet-minidash:v0.0.0
+docker volume create flunet_data    
+docker run -d -v flunet_data:/data flunet-preproc:v0.0.0     
+docker run -d -p 50113:8501 -e DEPLOY_MODE="data-service" -v flunet_data:/data  flunet-minidash:v0.0.0
 ```
 
+http://localhost:50113  
