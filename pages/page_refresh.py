@@ -8,12 +8,12 @@ import streamlit as st
 from streamlit import session_state as ss
 from flunet_cached import download_flunet_data
 
-DEPLOY_MODE = os.getenv("DEPLOY_MODE", "streamlit")
+DEPLOY_MODE = os.getenv("DEPLOY_MODE", "direct")
 
 st.write("DEPLOY_MODE: ", DEPLOY_MODE)
 
 # classic streamlit deploy : download and pre-process 
-if DEPLOY_MODE == "streamlit":
+if DEPLOY_MODE == "direct":
     c1, c2 = st.columns([15, 50])
     with c1:
         # password protected maintenance dev-mode
