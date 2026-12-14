@@ -16,11 +16,12 @@ st.write("DEPLOY_MODE: ", DEPLOY_MODE)
 if DEPLOY_MODE == "direct":
     c1, c2 = st.columns([15, 50])
     with c1:
-        # password protected maintenance dev-mode
-        dev_mode = (
-            st.text_input("🛠️ Maintenance access: enter code", value="", type="password")
-            == st.secrets["refreshcode"]
-        )
+        # code for maintenance mode
+        try:
+            refreshcode = st.secrets["refreshcode"] # st depl
+        except (KeyError, FileNotFoundError):
+            refreshcode = os.getenv("CODE", "") # simple docker depl
+        dev_mode = (st.text_input("🛠️ Maintenance access: enter code",value="",type="password") == refreshcode)
         if dev_mode:
             with st.container(border=True, height=400):
                 if st.button("🔄 Refresh data"):
