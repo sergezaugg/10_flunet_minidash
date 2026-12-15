@@ -246,7 +246,13 @@ def make_facet_line_plot(df, outcome, height):
 
 @st.fragment()
 def plot_trace_fragm(df, ss, source, height):
-    start_index = random.randint(0, len(ss.ALL_COUNTRIES) - 1)
+    # old - choose random country
+    # start_index = random.randint(0, len(ss.ALL_COUNTRIES) - 1)
+    # new - choose country with max trens 
+    max_row = ss.df_metri_ma.loc[ss.df_metri_ma["PERC_CHANGE"].idxmax()]
+    max_trend_cntr = max_row[['COUNTRY']].item()
+    start_index = int(np.where(ss.ALL_COUNTRIES == max_trend_cntr)[0][0])
+
     c1, c2 = st.columns([2, 17])
     c1.write("")
     c1.write("")
