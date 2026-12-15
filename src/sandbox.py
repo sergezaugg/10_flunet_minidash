@@ -5,6 +5,9 @@
 
 # pip install --upgrade git+https://github.com/sergezaugg/10_flunet_preprocessing.git@main
 # pip install --upgrade "git+https://github.com/sergezaugg/10_flunet_preprocessing.git@v1.0.4"
+# pip uninstall flunet_preproc 
+# pip install --upgrade https://github.com/sergezaugg/10_flunet_preprocessing/releases/download/v1.0.7.2/flunet_preproc-1.0.7.2-py3-none-any.whl
+
 
 # ---------------------------
 # pip install ruff
