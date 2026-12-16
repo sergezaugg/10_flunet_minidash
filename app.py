@@ -9,6 +9,7 @@ import pickle
 import os
 import json
 
+import numpy as np
 import pandas as pd
 import streamlit as st
 from streamlit import session_state as ss
@@ -92,6 +93,12 @@ if "df_data" not in ss:
     # ------------------------------
     # set widget defaults here if really needed here!
     ss.setdefault("k_who_06", ["CHE", "ESP"])
+
+    # select index of coutry with highest trend
+    max_row = ss.df_metri_ma.loc[ss.df_metri_ma["PERC_CHANGE"].idxmax()]
+    max_trend_cntr = max_row[['COUNTRY']].item()
+    ss.start_index = int(np.where(ss.ALL_COUNTRIES == max_trend_cntr)[0][0])
+
 
 # Protect widget keys from being deleted (for multi-page consistency across clicks)
 # official docu Option 4: Interrupt the widget clean-up process
