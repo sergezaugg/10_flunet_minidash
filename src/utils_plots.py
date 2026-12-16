@@ -8,6 +8,8 @@ import random
 import numpy as np
 import plotly.express as px
 import streamlit as st
+from streamlit import session_state as ss
+
 
 from config.config import cc
 
@@ -245,8 +247,8 @@ def make_facet_line_plot(df, outcome, height):
 
 
 @st.fragment()
-def plot_trace_fragm(df, ss, source, height):
-    start_index = random.randint(0, len(ss.ALL_COUNTRIES) - 1)
+def plot_trace_fragm(df, source, height):
+
     c1, c2 = st.columns([2, 17])
     c1.write("")
     c1.write("")
@@ -254,7 +256,7 @@ def plot_trace_fragm(df, ss, source, height):
         "Select a Country",
         options=sorted(ss.ALL_COUNTRIES),
         placeholder="...",
-        index=start_index,
+        index=ss.start_index,
         key="k_who_06",
     )
     if source != "COMBINED":

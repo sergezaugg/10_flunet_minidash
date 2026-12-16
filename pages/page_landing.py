@@ -146,7 +146,7 @@ with cont11:
     )
 
 with cont02:
-    plot_trace_fragm(df=ss.df_data, source=sel_source, ss=ss, height=200)
+    plot_trace_fragm(df=ss.df_data, source=sel_source, height=200)
 
 
 # quick overview of stale and fresh data

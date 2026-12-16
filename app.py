@@ -9,6 +9,7 @@ import pickle
 import os
 import json
 
+import numpy as np
 import pandas as pd
 import streamlit as st
 from streamlit import session_state as ss
@@ -33,7 +34,7 @@ st.set_page_config(
 # load styles
 css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
-st.html(f"""<div class="app-label">v1.2.3 ◇ depl-{DEPLOY_MODE}<br>© 2026 Serge Zaugg</div>""")
+st.html(f"""<div class="app-label">v1.2.4 ◇ depl-{DEPLOY_MODE}<br>© 2026 Serge Zaugg</div>""")
 st.markdown("""<div class="app-title">Global Influenza Monitor</div>""", unsafe_allow_html=True)
 st.logo(image="pics/z_logo_lavender.png", size="large", link="https://github.com/sergezaugg")
 pd.set_option("display.max_rows", 500)
@@ -92,6 +93,12 @@ if "df_data" not in ss:
     # ------------------------------
     # set widget defaults here if really needed here!
     ss.setdefault("k_who_06", ["CHE", "ESP"])
+
+    # select index of coutry with highest trend
+    max_row = ss.df_metri_ma.loc[ss.df_metri_ma["PERC_CHANGE"].idxmax()]
+    max_trend_cntr = max_row[['COUNTRY']].item()
+    ss.start_index = int(np.where(ss.ALL_COUNTRIES == max_trend_cntr)[0][0])
+
 
 # Protect widget keys from being deleted (for multi-page consistency across clicks)
 # official docu Option 4: Interrupt the widget clean-up process

@@ -13,7 +13,7 @@
 
 .st-key-cont00::before { content: "Recent Data Availability - Map"; }
 .st-key-cont01::before { content: "Recent Data Availability - Overview"; }
-.st-key-cont02::before { content: "Explore data per-country"; }
+.st-key-cont02::before { content: "Explore data per-country (Country with current highest change show on startup)"; }
 .st-key-cont10::before { content: "Relative Burden - Map"; }
 .st-key-cont11::before { content: "Percent Change - Map"; }
 .st-key-cont20::before { content: "Relative Burden - Ranked mini-traces"; }
@@ -39,7 +39,7 @@
 /* Main title in top bar */
 .app-title {
     position: fixed;
-    top: 9px;
+    top: 5px;
     font-size: 27px;
     font-weight: 600;
     color: #eee4e4;
@@ -61,7 +61,7 @@
 [data-testid="stMainBlockContainer"] {
     /* padding-top: 0rem;
     padding-left: 1.8rem; */
-    padding-top: 0rem !important;
+    padding-top: 1.0rem !important;
     margin-top: 1.1rem !important;
     padding-left: 0.9rem;
 }
@@ -159,3 +159,4 @@ div[data-testid="stElementContainer"]:has(hr) {
     z-index: 999999;
     pointer-events: none;
 }
+
