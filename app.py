@@ -34,7 +34,7 @@ st.set_page_config(
 # load styles
 css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
-st.html(f"""<div class="app-label">v1.2.4 ◇ depl-{DEPLOY_MODE}<br>© 2026 Serge Zaugg</div>""")
+st.html(f"""<div class="app-label">v1.2.5 ◇ depl-{DEPLOY_MODE}<br>© 2026 Serge Zaugg</div>""")
 st.markdown("""<div class="app-title">Global Influenza Monitor</div>""", unsafe_allow_html=True)
 st.logo(image="pics/z_logo_lavender.png", size="large", link="https://github.com/sergezaugg")
 pd.set_option("display.max_rows", 500)
@@ -66,6 +66,7 @@ if "df_data" not in ss:
         raise ValueError(f"Unknown DEPLOY_MODE: {DEPLOY_MODE}")
 
     # prep_li.keys()
+    ss.preproc_par     = prep_li["par"]
     ss.ts_today        = prep_li["ts_download"]
     ss.ts_download     = prep_li["ts_download"]
     ss.sha256_download = prep_li["sha256_download"]
