@@ -12,6 +12,6 @@ codeFont = "monospace"
 metricValueFontSize = "1.5rem" 
 metricValueFontWeight = 400
 
-
+showSidebarBorder = false
 
 
