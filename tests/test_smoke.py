@@ -11,24 +11,38 @@ from streamlit.testing.v1 import AppTest
 # Project root (one level above tests/)
 ROOT = Path(__file__).resolve().parent.parent
 
-files = [
-    "app.py",
-]
-
-
 def test_streamlit_apps():
 
-    for file in files:
-        filepath = ROOT / file
+    filepath = ROOT / "app.py"
 
-        print(f"Testing {filepath}...")
+    print(f"Testing {filepath}...")
 
-        app = AppTest.from_file(str(filepath), default_timeout=60).run()
+    app = AppTest.from_file(str(filepath), default_timeout=60).run()
+    if app.exception:
+        [print(error.message) for error in app.exception]
+        raise RuntimeError(f"Streamlit app failed: app.py")
 
-        if app.exception:
-            for error in app.exception:
-                print(error.message)
+    pg00 = app.switch_page(page_path = "pages/page_landing.py").run()
+    if pg00.exception:
+        [print(error.message) for error in pg00.exception]
+        raise RuntimeError("Streamlit page failed: page_landing.py")
 
-            raise RuntimeError(f"Streamlit app failed: {file}")
+    pg01 = app.switch_page(page_path = "pages/page_disclaimer.py").run()
+    if pg01.exception:
+        [print(error.message) for error in pg01.exception]
+        raise RuntimeError("Streamlit page failed: page_disclaimer.py")
 
-    print("All smoke tests passed!")
+    pg02 = app.switch_page(page_path = "pages/page_info.py").run()
+    if pg02.exception:
+        [print(error.message) for error in pg02.exception]
+        raise RuntimeError("Streamlit page failed: page_info.py")
+
+    pg03 = app.switch_page(page_path = "pages/page_refresh.py").run()
+    if pg03.exception:
+        [print(error.message) for error in pg03.exception]
+        raise RuntimeError("Streamlit page failed: page_refresh.py")
+
+
+
+    
+
