@@ -16,3 +16,4 @@ with c1:
         This app is intended for exploration purposes.
         It is not intended to provide medical advice, diagnosis, or to replace official public-health information or guidance.
         """)
+
